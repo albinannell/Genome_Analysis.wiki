@@ -2,16 +2,42 @@
 
 **1. Overview** 
 
-1.1 Background and Goals: The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infections in hospitalized patients. The bacteria is a commensal of the human gastrointestinal tract but during an infection it can grow in blood and be harmful. The mechanisms by how the bacteria grows in blood (human serum) are unknown. The goal of this project is therefore to find genes that contribute to growth of E. faecium in human serum. This is done using transcriptome profiling (RNA-Seq) and by sequencing a transposon mutant library (Tn-Seq).
+1.1 Background 
 
-1.2 Type of sample
+The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infections in hospitalized patients. The bacteria is a commensal of the human gastrointestinal tract but during an infection it can grow in blood and be harmful. The mechanisms by how the bacteria grows in blood (human serum) are unknown. The main goal of this project is therefore to find genes that contribute to growth of E. faecium in human serum. This is done using transcriptome profiling (RNA-Seq) and by sequencing a transposon mutant library (Tn-Seq).
+
+1.2 Goals
+- Assembly of the genome of E. faecium
+- Evaluate the genome assembly
+- Annotate the genome: Annotate the genome by combining the assembled genome and the mapped RNA seq-data.
+- Synteny comparison with a closely related genome
+- RNA-Seq reads alignment against the assembled genome.
+- Reads preprocessing: trimming + quality check (before and after)
+-Differential expression analysis between rich medium and heat-inactivated serum
+conditions.
+
 1.3 Type of data
+
+In table 1 below the available data is seen. It is described by the type of data, the source of the data, the tools used to create the data and other information regarding the creation of the data that is of relevance.
+
+| Data                   | Type of data   | Source                                             | Tool             | Creation (type of libraries, special adapters, potential issues, etc) |
+|------------------------|----------------|----------------------------------------------------|------------------|---------------------------------------------------------------------|
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Illumina         |                                                                     |
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | PacBio           |                                                                     |
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Oxford NanoPore  |                                                                     |
+| RNA-Seq BH             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
+| RNA-Seq Serum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
+| Tn-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
+| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
+| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
+
+Table 1. The available data described by the type of data, the source, the tools used to create the data and other information regarding the creation of the data that is of relevance.
 
 ---
 
-****2. Which analyses/softwares****
+****2. Analyses & softwares****
 
-Table 1 below summarizes the planned analyses and which softwares to use, as well as if that analysis is mandatory to perform or not. The process refers to the processes in the deadlines in table 2 below.
+Table 2 below summarizes the planned analyses and which softwares to use, as well as if that analysis is mandatory to perform or not. The process refers to the processes in the deadlines in table 3 below.
 
 | Process | Specific Analyses                                      | Type         | Mandatory or Optional | Software                                    | Installed       |
 |----|------------------|-------------|----------------------|---------------------------------------|----------------|
@@ -26,13 +52,13 @@ Table 1 below summarizes the planned analyses and which softwares to use, as wel
 | RNA Mapping | RNA-Seq reads alignment against the assembled genome |             | Mandatory            |        BWA                       | UPPMAX          |
 | Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Comparison | Mandatory | Htseq                                      | UPPMAX         |
 
-Table 1. Necessary analysis to be performed and what software that will be used to perform it. The process refers to the main step that is being performed, and corresponds to the process in table 2.
+Table 2. Necessary analysis to be performed and what software that will be used to perform it. The process refers to the main step that is being performed, and corresponds to the process in table 3.
 
 ---
 
-****3. timeframe****
+****3. Timeframe****
 
-In table 2 below the timeframe of the project is shown.
+In table 3 below the timeframe of the project is shown. More specifically each process has certain dates and hours attached to it, which refers to the planned time to perform the process. In table 3 the softwares that is planned to be used, along with the expected time to run these softwares, are shown as well.
 
 | Date| Hours| Process  | Softwares & Estimated Time |
 |-------|----|-----------|---------|
@@ -58,17 +84,16 @@ In table 2 below the timeframe of the project is shown.
 | 27/5  | Deadline: Hand in Presentation |
 | 28/5  | 7  | Project Presentations  |
 
-Table 2. Timeframe of the project
-
+Table 2. Timeframe of the project, including dates, number of hours, processes, softwares and expected runtimes of the softwares.
 
 Time bottlenecks:
-- Gene assembly with Spades (2h per assembly?)
+- Gene assembly with Spades (2h)
 - Differential expression analysis (2-7 h)
 
 ---
 
 ****4. Data management plan****
-I will organize the data into different subfolders of the folder "data" within the directory Genome_Analysis. There will be one subfolder for metadata, one for raw_data and one for trimmed_data. See picture below
+The data will be organized into different subfolders of the folder "data" within the directory Genome_Analysis. There will be one subfolder for metadata, one for raw_data and one for trimmed_data. See picture below.
 <img width="150" alt="Skärmavbild 2025-04-01 kl  11 35 48" src="https://github.com/user-attachments/assets/2da77186-1343-49c8-9ea7-7c44431fe68f" />
 
 Organizing your working directory
