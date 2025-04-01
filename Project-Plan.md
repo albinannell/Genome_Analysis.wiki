@@ -23,7 +23,7 @@ Table 1 below summarizes the planned analyses and which softwares to use, as wel
 | Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | UPPMAX         |
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | Locally, UPPMAX |
 | Comparative Genomics | Synteny comparison with a closely related genome |             | Mandatory            |                                            |                |
-| RNA Mapping | RNA-Seq reads alignment against the assembled genome |             | Mandatory            |                                            |                |
+| RNA Mapping | RNA-Seq reads alignment against the assembled genome |             | Mandatory            |        BWA                       | UPPMAX          |
 | Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Comparison | Mandatory | Htseq                                      | UPPMAX         |
 
 Table 1. Necessary analysis to be performed and what software that will be used to perform it. The process refers to the main step that is being performed, and corresponds to the process in table 2.
@@ -39,7 +39,7 @@ In table 2 below the timeframe of the project is shown.
 | 28/3  | 2  | Seminar (compulsory)  |
 | 01/4  | 4  | GitHub Session  |
 | 03/4  | 4  | Project Plan  |
-| 07/4  | 4  | Genome Assembly PacBio | Reads Quality Control: FASTQ (10 min), Reads preprocessing: Trimmoma (50 min/file, 1 core), Assembly: Spades (10 min, 1 core) | 
+| 07/4  | 4  | Genome Assembly PacBio | Reads Quality Control: FASTQ (10 min), Reads preprocessing: Trimmoma (50 min/file, 1 core), Assembly: Spades (2 h (short + long reads), 1 core) | 
 | 10/4  | 4  | Genome Assembly Illumina/Nanopore  | 
 | 22/4  | 4  | Assembly Evaluation  | Quast? (15 min/assembly) |
 | 24/5  | Checkpoint 1. Finished with all of the above |
@@ -49,8 +49,7 @@ In table 2 below the timeframe of the project is shown.
 | 09/5  | 4  | RNA mapping  | BWA: Paired end reads: 30 min (1 core), Single reads: 15 min (1 core)
 | 13/5  | Checkpoint 2. Finished with all of the above |
 | 14/5  | 4  | Read counting  | ???? |
-| 15/5  | 4  | Differential Expression Analysis | Htseq: Paired end reads: 2-7 h! (1 core)
-Single reads: 10 min (1 core) |
+| 15/5  | 4  | Differential Expression Analysis | Htseq: Paired end reads: 2-7 h! (1 core), Single reads: 10 min (1 core) |
 | 20/5  | 4  | Wiki  |
 | 23/5  | 4  | Wiki |
 | 23/5  | Checkpoint 3. Finished with all of the above |
