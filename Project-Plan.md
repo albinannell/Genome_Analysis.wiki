@@ -51,9 +51,9 @@ In table 2 below the timeframe of the project is shown.
 | 13/5  | Checkpoint 2. Finished with all of the above |
 | 14/5  | 4  | Read counting  | ???? |
 | 15/5  | 4  | Differential Expression Analysis | Htseq: Paired end reads: 2-7 h! (1 core), Single reads: 10 min (1 core) |
-| 20/5  | 4  | Wiki  |
+| 18/5  | Checkpoint 3. Finished with all of the above |
+| 20/5  | 4  | Wiki |
 | 23/5  | 4  | Wiki |
-| 23/5  | Checkpoint 3. Finished with all of the above |
 | 23/5  | Deadline: Hand in GitHub |
 | 27/5  | Deadline: Hand in Presentation |
 | 28/5  | 7  | Project Presentations  |
