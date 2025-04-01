@@ -66,9 +66,9 @@ Time bottlenecks:
 ---
 
 ****4. Data management plan****
-How do I create a data management plan?
+I will organize the data into different subfolders of the folder "data" within the directory Genome_Analysis. There will be one subfolder for metadata, one for raw_data and one for trimmed_data. See picture below
+<img width="150" alt="Skärmavbild 2025-04-01 kl  11 35 48" src="https://github.com/user-attachments/assets/2da77186-1343-49c8-9ea7-7c44431fe68f" />
 
-Keeping metadata?
 Organizing your working directory
 
 
