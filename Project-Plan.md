@@ -94,6 +94,8 @@ Time bottlenecks:
 
 ****4. Data management plan****
 The data will be organized into different subfolders of the folder "data" within the directory Genome_Analysis. There will be one subfolder for metadata, one for raw_data and one for trimmed_data. See picture below.
+
+
 <img width="150" alt="Skärmavbild 2025-04-01 kl  11 35 48" src="https://github.com/user-attachments/assets/2da77186-1343-49c8-9ea7-7c44431fe68f" />
 
 The code and the data will be stored separately, where the code will be linked to the GitHub-repository for version control. The code files should be named as follows: number_process_description_sh. An annotation script would for example look as follows: 01_annotation_prokka.sh. In this case number = 01 (since it's the first file of this kind), process = annotation and description = prokka.
