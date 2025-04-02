@@ -93,6 +93,7 @@ Time bottlenecks:
 ---
 
 ****4. Data management plan****
+
 The data will be organized into different subfolders of the folder "data" within the directory Genome_Analysis. There will be one subfolder for metadata, one for raw_data and one for trimmed_data. See picture below.
 
 
