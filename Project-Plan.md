@@ -20,16 +20,16 @@ conditions.
 
 In table 1 below the available data is seen. It is described by the type of data, the source of the data, the tools used to create the data and other information regarding the creation of the data that is of relevance.
 
-| Data                   | Type of data   | Source                                             | Tool             | Creation (type of libraries, special adapters, potential issues, etc) |
-|------------------------|----------------|----------------------------------------------------|------------------|---------------------------------------------------------------------|
-| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Illumina         |                                                                     |
-| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | PacBio           |                                                                     |
-| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Oxford NanoPore  |                                                                     |
-| RNA-Seq BH             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |                                                                     |
-| RNA-Seq Serum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |                                                                     |
-| Tn-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |                                                                     |
-| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |                                                                     |
-| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |                                                                     |
+| Data                   | Type of data   | Source                   | Tool   | File type     | Creation (type of libraries, special adapters, potential issues, etc) |
+|------------------------|----------------|----------------------------------------------------|------------------|------------------------------|---------------------------------------|
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Illumina         |     clean.fq.gz |                                                                |
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | PacBio           |   subreads.fastq.gz |                                                                  |
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Oxford NanoPore  |   fasta.gz |                                                                  |
+| RNA-Seq BH             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |   fastq.gz (trim_single and trim_paired)     |                                                             |
+| RNA-Seq Serum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |   fastq.gz (trim_single and trim_paired)     |                                                                   
+| Tn-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |   pass.fastq.gz (trim)   |                                                               |
+| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |   pass.fastq.gz (trim)   |                                                            |
+| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |    pass.fastq.gz (trim) |                                                                 |
 
 Table 1. The available data described by the type of data, the source, the tools used to create the data and other information regarding the creation of the data that is of relevance.
 
