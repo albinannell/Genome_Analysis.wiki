@@ -31,7 +31,7 @@ In table 1 below the available data is seen. It is described by the type of data
 | Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |   pass.fastq.gz (trim)   |                                                            |
 | Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |    pass.fastq.gz (trim) |                                                                 |
 
-Table 1. The available data described by the type of data, the source, the tools used to create the data and other information regarding the creation of the data that is of relevance.
+Table 1. The available data described by the type of data, the source, the tools used to create the data, the file type and other information regarding the creation of the data that is of relevance.
 
 ---
 
