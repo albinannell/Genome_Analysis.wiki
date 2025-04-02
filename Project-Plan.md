@@ -4,16 +4,16 @@
 
 1.1 Background 
 
-The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infections in hospitalized patients. The bacteria is a commensal of the human gastrointestinal tract but during an infection it can grow in blood and be harmful. The mechanisms by how the bacteria grows in blood (human serum) are unknown. The main goal of this project is therefore to find genes that contribute to growth of E. faecium in human serum. This is done using transcriptome profiling (RNA-Seq) and by sequencing a transposon mutant library (Tn-Seq).
+The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infections in hospitalized patients. The bacteria is a commensal of the human gastrointestinal tract but during an infection it can grow in blood and be harmful. The mechanisms by how the bacteria grows in blood (human serum) are unknown. The article "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum" by Zhang et. al uses transcriptome profiling (RNA-Seq) and a transposon mutant library (Tn-Seq) to find genes that contribute to growth of E. faecium in human serum. This project will use the same data as in the article and the main goal is similarily to find genes that contribute to the growth of E. faecium in blood. To achieve that, the goal can be divided into the subgoals seen in the next section.
 
 1.2 Goals
-- Assembly of the genome of E. faecium
+- Assemble the genome of E. faecium
 - Evaluate the genome assembly
 - Annotate the genome: Annotate the genome by combining the assembled genome and the mapped RNA seq-data.
 - Synteny comparison with a closely related genome
 - RNA-Seq reads alignment against the assembled genome.
 - Reads preprocessing: trimming + quality check (before and after)
--Differential expression analysis between rich medium and heat-inactivated serum
+- Differential expression analysis between rich medium and heat-inactivated serum
 conditions.
 
 1.3 Type of data
