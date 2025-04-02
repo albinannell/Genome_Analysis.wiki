@@ -25,11 +25,11 @@ In table 1 below the available data is seen. It is described by the type of data
 | Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Illumina         |                                                                     |
 | Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | PacBio           |                                                                     |
 | Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Oxford NanoPore  |                                                                     |
-| RNA-Seq BH             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
-| RNA-Seq Serum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
-| Tn-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
-| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
-| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |                  |                                                                     |
+| RNA-Seq BH             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |                                                                     |
+| RNA-Seq Serum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |                                                                     |
+| Tn-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |                                                                     |
+| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |                                                                     |
+| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |                                                                     |
 
 Table 1. The available data described by the type of data, the source, the tools used to create the data and other information regarding the creation of the data that is of relevance.
 
