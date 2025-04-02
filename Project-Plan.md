@@ -39,18 +39,18 @@ Table 1. The available data described by the type of data, the source, the tools
 
 Table 2 below summarizes the planned analyses and which softwares to use, as well as if that analysis is mandatory to perform or not. The process refers to the processes in the deadlines in table 3 below.
 
-| Process | Specific Analyses                                      | Type         | Mandatory or Optional | Software                                    | Installed       |
-|----|------------------|-------------|----------------------|---------------------------------------|----------------|
-| Genome Assembly| Genome Assembly with PacBio reads            | PacBio      | Mandatory            | Spades?? (står spades på s44 men flye på s41) | UPPMAX         |
-| Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | CheckM? (Finns massa olika)               | UPPMAX         |
-| Genome Assembly| Reads preprocessing: trimming               | ?           | Mandatory            | Trimmomatic (bara för Illumina?)           | UPPMAX         |
-| Genome Assembly| Reads preprocessing: quality check (before and after) | ?       | Mandatory            | FastQC (bara för Illumina?)                | UPPMAX         |
-| Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades?                                     | UPPMAX         |
-| Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | UPPMAX         |
-| Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | Locally, UPPMAX |
-| Comparative Genomics | Synteny comparison with a closely related genome |             | Mandatory            |                                            |                |
-| RNA Mapping | RNA-Seq reads alignment against the assembled genome |             | Mandatory            |        BWA                       | UPPMAX          |
-| Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Comparison | Mandatory | Htseq                                      | UPPMAX         |
+| Process | Specific Analyses                                      | Type         | Mandatory or Optional | Software                                    | 
+|----|------------------|-------------|----------------------|---------------------------------------|
+| Genome Assembly| Genome Assembly with PacBio reads            | PacBio      | Mandatory            | Spades?? (står spades på s44 men flye på s41) | 
+| Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | CheckM? (Finns massa olika)               | 
+| Genome Assembly| Reads preprocessing: trimming               | ?           | Mandatory            | Trimmomatic (bara för Illumina?)           | 
+| Genome Assembly| Reads preprocessing: quality check (before and after) | ?       | Mandatory            | FastQC (bara för Illumina?)                | 
+| Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades?                                     | 
+| Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | 
+| Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
+| Comparative Genomics | Synteny comparison with a closely related genome |             | Mandatory            |                                            |   
+| RNA Mapping | RNA-Seq reads alignment against the assembled genome |             | Mandatory            |        BWA                       | 
+| Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Comparison | Mandatory | Htseq                                      | 
 
 Table 2. Necessary analysis to be performed and what software that will be used to perform it. The process refers to the main step that is being performed, and corresponds to the process in table 3.
 
