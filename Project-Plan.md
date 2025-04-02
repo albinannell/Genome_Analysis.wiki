@@ -67,7 +67,7 @@ In table 3 below the timeframe of the project is shown. More specifically each p
 | 03/4  | 4  | Project Plan  |
 | 03/4  | Deadline: Hand in Project Plan |
 | 07/4  | 4  | Genome Assembly PacBio | Reads Quality Control: FASTQ (10 min), Reads preprocessing: Trimmoma (50 min/file, 1 core), Assembly: Spades (2 h (short + long reads), 1 core) | 
-| 10/4  | 4  | Genome Assembly Illumina/Nanopore  | 
+| 10/4  | 4  | Genome Assembly Illumina/Nanopore  | Reads Quality Control: FASTQ (10 min), Assembly:   |
 | 22/4  | 4  | Assembly Evaluation  | Quast? (15 min/assembly) |
 | 24/5  | Checkpoint 1. Finished with all of the above |
 | 25/4  | 4  | Annotation  | Prokka (5 min, 1 core)
