@@ -42,7 +42,7 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 | Process | Specific Analyses            | Type         | Mandatory or Optional | Software           | 
 |----|------------------|-------------|----------------------|---------------------------------------|
 | Genome Assembly| Genome Assembly with PacBio reads            | PacBio      | Mandatory            | Canu | 
-| Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | CheckM? (Finns massa olika)    | 
+| Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | Quast   | 
 | Genome Assembly| Reads preprocessing: trimming               | Illumina       | Mandatory            | Trimmomatic      | 
 | Genome Assembly| Reads preprocessing: quality check (before and after) | PacBio, Illumina      | Mandatory            | FastQC   | 
 | Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades         | 
