@@ -39,13 +39,13 @@ Table 1. The available data described by the type of data, the source, the tools
 
 Table 2 below summarizes the planned analyses and which softwares to use, as well as if that analysis is mandatory to perform or not. The process refers to the processes in the deadlines in table 3 below.
 
-| Process | Specific Analyses                                      | Type         | Mandatory or Optional | Software                                    | 
+| Process | Specific Analyses            | Type         | Mandatory or Optional | Software           | 
 |----|------------------|-------------|----------------------|---------------------------------------|
-| Genome Assembly| Genome Assembly with PacBio reads            | PacBio      | Mandatory            | Spades?? (står spades på s44 men flye på s41) | 
-| Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | CheckM? (Finns massa olika)               | 
+| Genome Assembly| Genome Assembly with PacBio reads            | PacBio      | Mandatory            | Canu | 
+| Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | CheckM? (Finns massa olika)    | 
 | Genome Assembly| Reads preprocessing: trimming               | Illumina       | Mandatory            | Trimmomatic      | 
-| Genome Assembly| Reads preprocessing: quality check (before and after) | PacBio, Illumina, Nanopore      | Mandatory            | FastQC (bara för Illumina?)                | 
-| Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades?                                     | 
+| Genome Assembly| Reads preprocessing: quality check (before and after) | PacBio, Illumina      | Mandatory            | FastQC   | 
+| Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades         | 
 | Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
 | Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |   Orthofinder               |   
