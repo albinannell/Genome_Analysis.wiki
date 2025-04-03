@@ -89,8 +89,8 @@ In table 3 below the timeframe of the project is shown. More specifically each p
 Table 2. Timeframe of the project, including dates, number of hours, processes, softwares and expected runtimes of the softwares.
 
 Time bottlenecks:
-- Gene assembly with Canu (4.5 h)
-- Gene assembly with Spades (2h)
+- PacBio genome assembly with Canu (4.5 h)
+- Illumina/Nanopore genome assembly with Spades (2h)
 - Differential expression analysis (2-7 h)
 
 ---
