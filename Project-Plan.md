@@ -43,8 +43,8 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 |----|------------------|-------------|----------------------|---------------------------------------|
 | Genome Assembly| Genome Assembly with PacBio reads            | PacBio      | Mandatory            | Spades?? (står spades på s44 men flye på s41) | 
 | Genome Assembly| PacBio Assembly evaluation                   | PacBio      | Mandatory            | CheckM? (Finns massa olika)               | 
-| Genome Assembly| Reads preprocessing: trimming               | ?           | Mandatory            | Trimmomatic (bara för Illumina?)           | 
-| Genome Assembly| Reads preprocessing: quality check (before and after) | ?       | Mandatory            | FastQC (bara för Illumina?)                | 
+| Genome Assembly| Reads preprocessing: trimming               | Illumina       | Mandatory            | Trimmomatic      | 
+| Genome Assembly| Reads preprocessing: quality check (before and after) | PacBio, Illumina, Nanopore      | Mandatory            | FastQC (bara för Illumina?)                | 
 | Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades?                                     | 
 | Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
