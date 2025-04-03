@@ -22,7 +22,7 @@ In table 1 below the available data is seen. It is described by the type of data
 
 | Data                   | Type of data   | Source                   | Tool   | File type     | Creation (type of libraries, special adapters, potential issues, etc) |
 |------------------------|----------------|----------------------------------------------------|------------------|------------------------------|---------------------------------------|
-| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Illumina         |     clean.fq.gz |                                                                |
+| Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Illumina         |     clean.fq.gz |  Forward and reverse strands |                                                              |
 | Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | PacBio           |   subreads.fastq.gz |                                                                  |
 | Whole genome sequencing (WGS) | Genomic        | *E. faecium* E745 from rectal swab of hospitalized patient | Oxford NanoPore  |   fasta.gz |                                                                  |
 | RNA-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |   fastq.gz (trim_single and trim_paired)     | Grown in rich medium BHI (bhi/control biological replicate 1, 2 and 3)       |
