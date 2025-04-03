@@ -46,7 +46,8 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 | Genome Assembly| Reads preprocessing: trimming               | Illumina       | Mandatory            | Trimmomatic      | 
 | Genome Assembly| Reads preprocessing: quality check (before and after) | PacBio, Illumina      | Mandatory            | FastQC   | 
 | Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades         | 
-| Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | 
+| Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast,    | 
+| Genome Assembly| Assembly evaluation comparison of PacBio assembly vs Illumina/Nanopore assembly | PacBio, Illumina, Nanopore | Optional | MUMmerplot    | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
 | Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |   Orthofinder               |   
 | RNA Mapping | RNA-Seq reads alignment against the assembled genome | Illumina            | Mandatory            |        BWA                       | 
@@ -70,7 +71,7 @@ In table 3 below the timeframe of the project is shown. More specifically each p
 | 03/4  | Deadline: Hand in Project Plan |
 | 07/4  | 4  | Genome Assembly PacBio | Reads Quality Control: FASTQ (10 min), Reads preprocessing: Trimmoma (50 min/file, 1 core), Assembly: Canu (4.5 h , 1 core) | 
 | 10/4  | 4  | Genome Assembly Illumina/Nanopore  | Reads Quality Control: FASTQ (10 min), Illumina Reads preprocessing: Trimmoma (50 min/file, 1 core), Illumina Reads Quality Control: FASTQ (10 min), Assembly: Spades (2 h (short + long reads)|
-| 22/4  | 4  | Assembly Evaluation  | Quast (15 min/assembly) |
+| 22/4  | 4  | Assembly Evaluation  | Quast (15 min/assembly), MUMmerplot (5min, 1 core) |
 | 24/5  | Checkpoint 1. Finished with all of the above |
 | 25/4  | 4  | Annotation  | Prokka (5 min, 1 core)
 | 28/4  | 4  | Comparative genomics | Orthofinder  |
