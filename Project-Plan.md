@@ -49,8 +49,8 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 | Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast   | 
 | Genome Assembly| Assembly evaluation comparison of PacBio assembly vs Illumina/Nanopore assembly | PacBio, Illumina, Nanopore | Optional | MUMmerplot    | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
-| Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |   Orthofinder               |   
-| RNA Mapping | RNA-Seq reads alignment against the assembled genome | Illumina            | Mandatory            |        BWA                       | 
+| Comparative Genomics | Synteny comparison with a closely related genome |  Illumina           | Mandatory |   ACT         |   
+| RNA Mapping | RNA-Seq reads alignment against the assembled genome | Illumina            | Mandatory  |      BWA       | 
 | Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Illumina | Mandatory | Htseq   | 
 | Differential expression analysis| Differential expression analysis between rich medium and heat-inactivated serum conditions | Illumina | Mandatory | DeSeq2 (R library)       | 
 
@@ -74,7 +74,7 @@ In table 3 below the timeframe of the project is shown. More specifically each p
 | 22/4  | 4  | Assembly Evaluation  | Quast (15 min/assembly), MUMmerplot (5min, 1 core) |
 | 24/5  | Checkpoint 1. Finished with all of the above |
 | 25/4  | 4  | Annotation  | Prokka (5 min, 1 core)
-| 28/4  | 4  | Comparative genomics | Orthofinder  |
+| 28/4  | 4  | Comparative genomics | ACT |
 | 02/5  | 4  | RNA trimming | Reads Quality Control: FASTQ (10 min),  Reads preprocessing: Trimmoma (50 min/file, 1 core), Reads Quality Control: FASTQ (10 min) |
 | 09/5  | 4  | RNA mapping  | BWA: Paired end reads: 30 min (1 core), Single reads: 15 min (1 core)
 | 13/5  | Checkpoint 2. Finished with all of the above |
