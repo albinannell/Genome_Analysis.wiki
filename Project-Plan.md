@@ -46,7 +46,7 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 | Genome Assembly| Reads preprocessing: trimming               | Illumina       | Mandatory            | Trimmomatic      | 
 | Genome Assembly| Reads preprocessing: quality check (before and after) | PacBio, Illumina      | Mandatory            | FastQC   | 
 | Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades         | 
-| Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast,    | 
+| Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast   | 
 | Genome Assembly| Assembly evaluation comparison of PacBio assembly vs Illumina/Nanopore assembly | PacBio, Illumina, Nanopore | Optional | MUMmerplot    | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
 | Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |   Orthofinder               |   
