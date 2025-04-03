@@ -48,8 +48,8 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 | Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades?                                     | 
 | Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
-| Comparative Genomics | Synteny comparison with a closely related genome |             | Mandatory            |                                            |   
-| RNA Mapping | RNA-Seq reads alignment against the assembled genome |             | Mandatory            |        BWA                       | 
+| Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |                                            |   
+| RNA Mapping | RNA-Seq reads alignment against the assembled genome | Illumina            | Mandatory            |        BWA                       | 
 | Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Illumina | Mandatory | Htseq                                      | 
 
 Table 2. Necessary analysis to be performed and what software that will be used to perform it. The process refers to the main step that is being performed, and corresponds to the process in table 3.
