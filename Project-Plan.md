@@ -28,8 +28,8 @@ In table 1 below the available data is seen. It is described by the type of data
 | RNA-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |   fastq.gz (trim_single and trim_paired)     | Grown in rich medium BHI (bhi/control biological replicate 1, 2 and 3)       |
 | RNA-Seq Serum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |   fastq.gz (trim_single and trim_paired)     | Grown in serum  (serum biological replicate 1, 2 and 3)                                                               
 | Tn-Seq BHI             | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |   pass.fastq.gz (trim)   |  Grown in rich medium BHI (bhi/control biological replicate 1, 2 and 3)    |
-| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |   pass.fastq.gz (trim)   |    Grown in heat-inactivated human serum (heat-inactivated serum biological replicate 1,2 and 3)                                                       |
-| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |    pass.fastq.gz (trim) |                                                                 |
+| Tn-Seq Hserum          | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                  |   pass.fastq.gz (trim)   |    Grown in heat-inactivated human serum (heat-inactivated serum biological replicate 1,2 and 3)         |
+| Tn-Seq Serum           | Transcriptomic | *E. faecium* E745 from rectal swab of hospitalized patient |   Illumina                 |    pass.fastq.gz (trim) | Grown in human serum (serum biological replicate 1,2 and 3)                                         |
 
 Table 1. The available data described by the type of data, the source, the tools used to create the data, the file type and other information regarding the creation of the data that is of relevance.
 
