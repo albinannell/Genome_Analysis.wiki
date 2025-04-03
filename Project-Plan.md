@@ -92,7 +92,7 @@ Table 2. Timeframe of the project, including dates, number of hours, processes, 
 Time bottlenecks:
 - PacBio genome assembly with Canu (4.5 h)
 - Illumina/Nanopore genome assembly with Spades (2h)
-- Differential expression analysis (2-7 h)
+- Read counting (2-7 h)
 
 ---
 
