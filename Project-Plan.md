@@ -48,7 +48,7 @@ Table 2 below summarizes the planned analyses and which softwares to use, as wel
 | Genome Assembly| Genome assembly with Illumina and Nanopore reads | Illumina, Nanopore | Optional | Spades?                                     | 
 | Genome Assembly| Assembly evaluation of Illumina and Nanopore genomes | Illumina, Nanopore | Optional | Quast, MUMmerplot? (Finns massa olika)     | 
 | Annotation| Structural and functional annotation         | Bacteria    | Mandatory            | Prokka                                     | 
-| Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |                                            |   
+| Comparative Genomics | Synteny comparison with a closely related genome |  Illumina?           | Mandatory            |   Orthofinder               |   
 | RNA Mapping | RNA-Seq reads alignment against the assembled genome | Illumina            | Mandatory            |        BWA                       | 
 | Read Counting| Differential expression analysis between rich medium and heat-inactivated serum conditions | Illumina | Mandatory | Htseq                                      | 
 
@@ -71,7 +71,7 @@ In table 3 below the timeframe of the project is shown. More specifically each p
 | 22/4  | 4  | Assembly Evaluation  | Quast (15 min/assembly) |
 | 24/5  | Checkpoint 1. Finished with all of the above |
 | 25/4  | 4  | Annotation  | Prokka (5 min, 1 core)
-| 28/4  | 4  | Comparative genomics | ?  |
+| 28/4  | 4  | Comparative genomics | Orthofinder  |
 | 02/5  | 4  | RNA trimming | Reads Quality Control: FASTQ (10 min),  Reads preprocessing: Trimmoma (50 min/file, 1 core), Reads Quality Control: FASTQ (10 min) |
 | 09/5  | 4  | RNA mapping  | BWA: Paired end reads: 30 min (1 core), Single reads: 15 min (1 core)
 | 13/5  | Checkpoint 2. Finished with all of the above |
