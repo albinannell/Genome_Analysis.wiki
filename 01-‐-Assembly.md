@@ -35,9 +35,23 @@ nr 2:
 
 After the raw reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. The results can be seen in the pictures below. 
 
-nr 1:
+nr 1 - Unpaired:
 
-nr 2:
+![image](https://github.com/user-attachments/assets/cb2d8447-1ae2-42c7-b164-f06acc40f6cd)
+
+nr 1 - paired: 
+
+<img width="815" alt="Skärmavbild 2025-04-12 kl  16 50 53" src="https://github.com/user-attachments/assets/ebffeaf7-1004-4d97-b86e-25c3b1645168" />
+
+nr 2 - unpaired:
+
+<img width="821" alt="Skärmavbild 2025-04-12 kl  16 51 28" src="https://github.com/user-attachments/assets/b09d41ca-cea8-477c-bd53-52b9def01cd9" />
+
+nr 2 - paired:
+
+<img width="823" alt="Skärmavbild 2025-04-12 kl  16 51 48" src="https://github.com/user-attachments/assets/02e75244-add3-4e07-b751-c57a7758cd6a" />
+
+When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly the raw illumina reads should be used as they already have been trimmed.
 
 
 
