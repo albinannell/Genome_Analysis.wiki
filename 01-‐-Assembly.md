@@ -15,7 +15,7 @@ Assembly Evaluation of Pacbio assembly
 <img width="782" alt="Skärmavbild 2025-04-10 kl  11 33 33" src="https://github.com/user-attachments/assets/dc133498-2e7d-492a-9d1d-c5ca98861e2e" />
 
 
-****Illumina Genome Assembly****
+****Illumina/Nanopore Genome Assembly****
 
 **Illumina reads QC using FastQC**
 
@@ -51,7 +51,18 @@ nr 2 - paired:
 
 <img width="823" alt="Skärmavbild 2025-04-12 kl  16 51 48" src="https://github.com/user-attachments/assets/02e75244-add3-4e07-b751-c57a7758cd6a" />
 
-When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly the raw illumina reads should be used as they already have been trimmed.
+When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly the raw illumina reads should therefore be used as they already have been trimmed.
 
 
+**Illumina/Nanopore Genome assembly using Spades**
+
+The "raw" Illumina reads and the Nanopore reads were together used to make a genome assembly using Spades.
+
+**Assembly Evaluation**
+
+The Spades assembly was then compared to the assembly by Canu by using MUMerplot. MUMmerplot then did the following assembly evaluation comparison: 
+
+<img width="892" alt="Skärmavbild 2025-04-16 kl  14 15 05" src="https://github.com/user-attachments/assets/242faef5-224a-423d-a0c4-6d6f68866146" />
+
+The x-axis of the plot represents the Canu assembly using Pacbio data and the y-axis represents the Spades assembly using Illumina and Nanopore data. Each point on the graph represents a match between the two assembled sequences. Since the plot shows a high collinearity between the sequences it means that both assembly methods have produced very similair assemblies. That conistency implies that the assemblies are correct and of high quality.
 
