@@ -1,12 +1,12 @@
 ****Project Plan****
 
-**1. Overview** 
+## **1. Overview** 
 
-1.1 Background 
+### 1.1 Background 
 
 The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infections in hospitalized patients. The bacteria is a commensal of the human gastrointestinal tract but during an infection it can grow in blood and be harmful. The mechanisms by how the bacteria grows in blood (human serum) are unknown. The article "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum" by Zhang et. al uses transcriptome profiling (RNA-Seq) and a transposon mutant library (Tn-Seq) to find genes that contribute to growth of E. faecium in human serum. This project will use the same data as in the article and the main goal is similarily to find genes that contribute to the growth of E. faecium in blood. To achieve that, the goal can be divided into the subgoals seen in the next section.
 
-1.2 Goals
+### 1.2 Goals
 - Assemble the genome of E. faecium
 - Evaluate the genome assembly
 - Annotate the genome: Annotate the genome by combining the assembled genome and the mapped RNA seq-data.
@@ -16,7 +16,7 @@ The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infect
 - Differential expression analysis between rich medium and heat-inactivated serum
 conditions.
 
-1.3 Type of data
+### 1.3 Type of data
 
 In table 1 below the available data is seen. It is described by the type of data, the source of the data, the tools used to create the data and other information regarding the creation of the data that is of relevance.
 
@@ -35,7 +35,7 @@ Table 1. The available data described by the type of data, the source, the tools
 
 ---
 
-****2. Analyses & softwares****
+## ****2. Analyses & softwares****
 
 Table 2 below summarizes the planned analyses and which softwares to use, as well as if that analysis is mandatory to perform or not. The process refers to the processes in the deadlines in table 3 below.
 
@@ -60,7 +60,7 @@ Table 2. Necessary analysis to be performed and what software that will be used 
 
 ---
 
-****3. Timeframe****
+## ****3. Timeframe****
 
 In table 3 below the timeframe of the project is shown. More specifically each process has certain dates and hours attached to it, which refers to the planned time to perform the process. In table 3 the softwares that is planned to be used, along with the expected time to run these softwares, are shown as well.
 
@@ -97,7 +97,7 @@ Time bottlenecks:
 
 ---
 
-****4. Data management plan****
+## ****4. Data management plan****
 
 The data will be organized into different subfolders of the folder "data" within the directory Genome_Analysis. There will be one subfolder for metadata, one for raw_data and one for trimmed_data. See picture below.
 
