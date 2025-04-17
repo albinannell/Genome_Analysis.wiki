@@ -58,7 +58,7 @@ nr 2 - paired:
 When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly the raw illumina reads should therefore be used as they already have been trimmed.
 
 
-## **Illumina/Nanopore Genome assembly using Spades**
+### **Illumina/Nanopore Genome assembly using Spades**
 
 The "raw" Illumina reads and the Nanopore reads were together used to make a genome assembly using Spades.
 
