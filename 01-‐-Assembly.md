@@ -1,11 +1,9 @@
-Genome Assembly
-
-****PacBio Genome Assembly****
+## ****PacBio Genome Assembly****
 
 The PacBio reads were assembled using Canu
 
 
-**Assembly Evaluation**
+### **Assembly Evaluation**
 
 The assemblies were evaluated using QUAST. The results from QUAST are seen below
 
@@ -15,9 +13,9 @@ Assembly Evaluation of Pacbio assembly
 <img width="782" alt="Skärmavbild 2025-04-10 kl  11 33 33" src="https://github.com/user-attachments/assets/dc133498-2e7d-492a-9d1d-c5ca98861e2e" />
 
 
-****Illumina/Nanopore Genome Assembly****
+## ****Illumina/Nanopore Genome Assembly****
 
-**Illumina reads QC using FastQC**
+### **Illumina reads QC using FastQC**
 
 nr 1:
 
@@ -29,9 +27,15 @@ nr 2:
 <img width="808" alt="Skärmavbild 2025-04-12 kl  15 54 41" src="https://github.com/user-attachments/assets/4a51ae30-5158-4bea-88cf-c5f575f77454" />
 
 
-**Illumina reads preprocessing using Trimmomatic**
+### **Illumina reads preprocessing using Trimmomatic**
 
-**Illumina reads QC using FastQC**
+The reads were then trimmed with Trimmomatic using the following quality thresholds for the parameters:
+- Leading: 3
+- Trailing: 3
+- Slidingwindow: 4:15
+
+
+### **Illumina reads QC using FastQC**
 
 After the raw reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. The results can be seen in the pictures below. 
 
@@ -54,11 +58,11 @@ nr 2 - paired:
 When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly the raw illumina reads should therefore be used as they already have been trimmed.
 
 
-**Illumina/Nanopore Genome assembly using Spades**
+## **Illumina/Nanopore Genome assembly using Spades**
 
 The "raw" Illumina reads and the Nanopore reads were together used to make a genome assembly using Spades.
 
-**Assembly Evaluation**
+### **Assembly Evaluation**
 
 The Spades assembly was then compared to the assembly by Canu by using MUMerplot. MUMmerplot then did the following assembly evaluation comparison: 
 
