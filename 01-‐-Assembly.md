@@ -64,6 +64,12 @@ The "raw" Illumina reads and the Nanopore reads were together used to make a gen
 
 ### **Assembly Evaluation**
 
+The Spades assembly was evaluated using QUAST. The results were there following.
+
+
+
+### **Comparison**
+
 The Spades assembly was then compared to the assembly by Canu by using MUMerplot. MUMmerplot then did the following assembly evaluation comparison: 
 
 <img width="892" alt="Skärmavbild 2025-04-16 kl  14 15 05" src="https://github.com/user-attachments/assets/242faef5-224a-423d-a0c4-6d6f68866146" />
