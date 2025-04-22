@@ -62,15 +62,6 @@ When comparing the FastQC results of the trimmed illumina files they appear much
 
 The "raw" Illumina reads and the Nanopore reads were together used to make a genome assembly using Spades.
 
-### **Assembly Evaluation**
-
-The Spades assembly was evaluated using QUAST. The results were there following.
-
-<img width="425" alt="Skärmavbild 2025-04-22 kl  14 18 19" src="https://github.com/user-attachments/assets/2ebc2994-16bf-49ea-aa2a-08a9bd9dcd92" />
-
-<img width="849" alt="Skärmavbild 2025-04-22 kl  14 18 50" src="https://github.com/user-attachments/assets/090a536a-eec3-4db0-a087-977e9bb33f71" />
-
-
 
 ### **Assembly Comparison**
 
@@ -78,5 +69,24 @@ The Spades assembly was then compared to the assembly by Canu by using MUMerplot
 
 <img width="892" alt="Skärmavbild 2025-04-16 kl  14 15 05" src="https://github.com/user-attachments/assets/242faef5-224a-423d-a0c4-6d6f68866146" />
 
-The x-axis of the plot represents the Canu assembly using Pacbio data and the y-axis represents the Spades assembly using Illumina and Nanopore data. Each point on the graph represents a match between the two assembled sequences. Since the plot shows a high collinearity between the sequences it means that both assembly methods have produced very similair assemblies. That conistency implies that the assemblies are correct and of high quality.
+The x-axis of the plot represents the Canu assembly using Pacbio data and the y-axis represents the Spades assembly using Illumina and Nanopore data. Each point on the graph represents a match between the two assembled sequences. Since the plot shows a high collinearity between the sequences it means that both assembly methods have produced very similair assemblies.
+
+
+### **Assembly Evaluation**
+
+The Spades assembly was then evaluated using QUAST. The results were there following.
+
+<img width="425" alt="Skärmavbild 2025-04-22 kl  14 18 19" src="https://github.com/user-attachments/assets/2ebc2994-16bf-49ea-aa2a-08a9bd9dcd92" />
+
+<img width="849" alt="Skärmavbild 2025-04-22 kl  14 18 50" src="https://github.com/user-attachments/assets/090a536a-eec3-4db0-a087-977e9bb33f71" />
+
+By comparing these results to the result from using QUAST on the Canu assembly above, it is possible to determine that which assembly that is better. 
+
+The Canu assembly has less contigs than the SPAdes assembly (9 vs 43 contigs). The largest contig with the Canu assembly is also larger than the largest contig with the Spades assembly. The L50 is only 1 for the Canu assembly and 3 for the SPAdes assembly. All this implies that the Canu assembly is better than the Spades assembly.
+
+Other metrics are similair for the two assemblies. There are no ambiguous bases in any of the assemblies (N's per 100kbp = 0 for both assemblies) Regarding the genome size they are very similair, which suggests that they captured the genome similarily in total.
+
+Judging from these results the assembly by Canu and PacBio is better and should therefore be used in the following annotation steps
+
+
 
