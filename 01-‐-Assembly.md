@@ -66,6 +66,10 @@ The "raw" Illumina reads and the Nanopore reads were together used to make a gen
 
 The Spades assembly was evaluated using QUAST. The results were there following.
 
+<img width="425" alt="Skärmavbild 2025-04-22 kl  14 18 19" src="https://github.com/user-attachments/assets/2ebc2994-16bf-49ea-aa2a-08a9bd9dcd92" />
+
+<img width="849" alt="Skärmavbild 2025-04-22 kl  14 18 50" src="https://github.com/user-attachments/assets/090a536a-eec3-4db0-a087-977e9bb33f71" />
+
 
 
 ### **Assembly Comparison**
