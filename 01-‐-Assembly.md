@@ -68,7 +68,7 @@ The Spades assembly was evaluated using QUAST. The results were there following.
 
 
 
-### **Comparison**
+### **Assembly Comparison**
 
 The Spades assembly was then compared to the assembly by Canu by using MUMerplot. MUMmerplot then did the following assembly evaluation comparison: 
 
