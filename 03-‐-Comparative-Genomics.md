@@ -4,6 +4,8 @@ The goal with this part was to do a synteny comparison between my PacBio genome 
 
 To run ACT it needs three files, the genome assembly, a reference genome and a comparison file containing the alignment data between the two assemblies.
 
+# Creating necessary files
+
 The reference genome was downloaded from NCBI. A reference genome for the same species Enterococcus faecium E745 was found under the name "Genome assembly ASM175088v1". The fasta file called GCF_001750885.1_ASM175088v1_genomic.fna.gz was downloaded to a folder in my uppmax account. The file was renamed to reference_E745.fasta. 
 
 BLAST was used to create the comparison file that ACT would need. The following commands were run to create the comparison file "comparison_file.blast" in the uppmax system.
@@ -15,6 +17,8 @@ module load blast/2.12.0+
 makeblastdb -in reference_E745.fasta -dbtype nucl -out reference_E745_db
 
 blastn -query assembly.contigs.fasta -db reference_E745_db -outfmt 6 -out comparison_file.blast
+
+# Running ACT
 
 The next step was to run ACT which was used by running the following commands:
 
