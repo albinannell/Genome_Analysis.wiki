@@ -6,8 +6,6 @@ The goal with this section is to perform RNA mapping where the RNA data is mappe
 The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). The quality was assessed using FASTQC. 
 
 
- Reads preprocessing: Trimmomatic (50 min/file, 1 core), Reads Quality Control: FASTQC (10 min)
-
 ### Reads Preprocessing
 The reads were then preprocessed using Trimmomatic.
 
