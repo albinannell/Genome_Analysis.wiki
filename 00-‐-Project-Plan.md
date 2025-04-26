@@ -76,7 +76,7 @@ In table 3 below the timeframe of the project is shown. More specifically each p
 | 25/4  | 4  | Annotation  | Prokka (5 min, 1 core)
 | 28/4  | 4  | Comparative genomics | ACT |
 | 02/5  | 4  | RNA trimming | Reads Quality Control: FASTQ (10 min),  Reads preprocessing: Trimmomatic (50 min/file, 1 core), Reads Quality Control: FASTQ (10 min) |
-| 09/5  | 4  | RNA mapping  | BWA: Paired end reads: 30 min (1 core), Single reads: 15 min (1 core), SAMtools
+| 09/5  | 4  | RNA mapping  | BWA: Paired end reads: 30 min (1 core), SAMtools
 | 13/5  | Checkpoint 2. Finished with all of the above |
 | 14/5  | 4  | Read counting  | Htseq: Paired end reads: 2-7 h! (1 core), Single reads: 10 min (1 core)|
 | 15/5  | 4  | Differential Expression Analysis | DeSeq2 (R library) (A few minutes usually)  |
