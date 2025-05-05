@@ -12,6 +12,8 @@ The reads were then preprocessed using Trimmomatic. I created one script to trim
 ### Reads Quality Control
 After the preprocessing the reads were once again quality checked using FASTQC. The results are very similair to what we had before???
 
+((Till din GitHub-sida förväntas du reflektera över varför, var resultatet förväntat? Fundera på vad de olika kvalitetsparametrarna som FASTQC utvärderar betyder och för de parametrar där du har varningar/fails- riskerar detta att skapa problem och isåfall på vilket sätt?))
+
 ### RNA Mapping using BWA
 A script was then created where BWA was used to map the above trimmed reads (both from BH and Serum) towards the assembled genome by pacbio DNA reads. Within the same script SAMtools was the used to create a sorted BAM-file. To avoid outputting heavy intermediate files in SAM-format, all SAM-tools commands were piped in one pipeline within the script. "samtools view" were used to create bam-files, "samtools sort" were used to sort these files and "samtools index" were used to index these files. The resulting files were the following bam and bai files, where the two last numbers (69-74) refer to the 6 different reads that were used in the mapping: 
 
