@@ -13,8 +13,7 @@ The reads were then preprocessed using Trimmomatic. I created one script to trim
 After the preprocessing the reads were once again quality checked using FASTQC. The results are very similair to what we had before???
 
 ### RNA Mapping using BWA
-Then a BWA was performed using SAMtools on what reads??
+A script was then created where BWA was used to map the above trimmed reads (both from BH and Serum) towards the assembled genome by pacbio DNA reads. Within the same script SAMtools was the used to create a sorted BAM-file. To avoid outputting heavy intermediate files in SAM-format, all SAM-tools commands were piped in one pipeline within the script. "samtools view" were used to create bam-files, "samtools sort" were used to sort these files and "samtools index" were used to index these files.
 
-### Extract mapping information using SAMtools
-SAMtools was then used to extract useful informaton from the RNA mapping performed by BWA. ...
+
 
