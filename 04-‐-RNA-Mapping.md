@@ -1,18 +1,36 @@
 ## RNA Mapping
 
+### Background
 The goal with this section is to perform RNA mapping where the RNA data is mapped towards the assembled PacBio genome.
 
+The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 paired end reads for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
+
 ### Reads Quality Control
-The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). The quality was assessed using FASTQC. 
-(skriv om qc rapporterna här. jämför innan och efter preproc)
+The quality was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
+
+<img width="650" alt="Skärmavbild 2025-05-05 kl  17 53 58" src="https://github.com/user-attachments/assets/bcf79506-8285-425d-8d86-d9103e411557" />
+
+<img width="265" alt="Skärmavbild 2025-05-05 kl  17 54 14" src="https://github.com/user-attachments/assets/a42a4e83-84ee-4287-98a7-e3ad5a9c0d78" />
+
+As can be seen in the above pictures some aspects of from the report are good but some are not "good". The basic statistics, per base sequence quality, per sequence quality scores, per base N content and adapter content are good according to this FASTQC report. This is true for all 12 reads and FASTQC reports. (Some others also has more aspects that are good)
 
 ### Reads Preprocessing
-The reads were then preprocessed using Trimmomatic. I created one script to trim the reads from BH and one script to trim the reads from Serum.
+The reads were then preprocessed using Trimmomatic, in the hope of recieving better FASTQC results. I created one script to trim the reads from BH and one script to trim the reads from Serum.
 
 ### Reads Quality Control
-After the preprocessing the reads were once again quality checked using FASTQC. The results are very similair to what we had before???
+After the preprocessing, the reads were once again quality checked using FASTQC. Once again 12 FASTQC reports were created were the report for the trimmed read nr 69 pass 1 can be seen below
 
-((Till din GitHub-sida förväntas du reflektera över varför, var resultatet förväntat? Fundera på vad de olika kvalitetsparametrarna som FASTQC utvärderar betyder och för de parametrar där du har varningar/fails- riskerar detta att skapa problem och isåfall på vilket sätt?))
+<img width="850" alt="Skärmavbild 2025-05-05 kl  17 51 22" src="https://github.com/user-attachments/assets/49aed827-1270-4936-97ee-b29534a3811c" />
+
+<img width="275" alt="Skärmavbild 2025-05-05 kl  17 51 59" src="https://github.com/user-attachments/assets/fb2b6bf9-a380-4464-894a-9bbaa133fe84" />
+
+If comparing the FASTQC reports for read nr 69 pass 1 before and after trimming it is possible to conclude that they are almost identical. This is true for all reads. The only difference in this case is that the trimmed read has a slightly shorter total sequence. 
+
+The likely explanation behind this is that the "raw reads" actually were trimmed before we received them. The word "trim" is in the names of the raw reads which does imply that they already were trimmed. 
+
+Even though some parameters are "bad" according to the FASTQC report that may not matter for the downstream analysis I will perform...?  
+
+(Fundera på vad de olika kvalitetsparametrarna som FASTQC utvärderar betyder och för de parametrar där du har varningar/fails- riskerar detta att skapa problem och isåfall på vilket sätt?))
 
 Since the trimmed reads are not better than the original raw data reads, the raw data RNA reads for BH and Serum will be used in the downstream analysis.
 
