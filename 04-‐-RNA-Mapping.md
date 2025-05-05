@@ -7,12 +7,11 @@ The RNA reads that will be used for mapping is Illumina paired-end reads, both f
 (skriv om qc rapporterna här. jämför innan och efter preproc)
 
 ### Reads Preprocessing
-The reads were then preprocessed using Trimmomatic.
-
-(Trimmomatic:
-kör för BH nu
-Måste göra nytt script för Serum sen)
+The reads were then preprocessed using Trimmomatic. I created one script to trim the reads from BH and one script to trim the reads from Serum.
 
 ### Reads Quality Control
-After the preprocessing the reads were once again quality checked using FASTQC. The results ....
+After the preprocessing the reads were once again quality checked using FASTQC. The results are very similair to what we had before???
+
+### BWA using SAMtools
+Then a BWA was performed using SAMtools on what reads??
 
