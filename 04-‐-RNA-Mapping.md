@@ -16,15 +16,15 @@ After the preprocessing the reads were once again quality checked using FASTQC. 
 A script was then created where BWA was used to map the above trimmed reads (both from BH and Serum) towards the assembled genome by pacbio DNA reads. Within the same script SAMtools was the used to create a sorted BAM-file. To avoid outputting heavy intermediate files in SAM-format, all SAM-tools commands were piped in one pipeline within the script. "samtools view" were used to create bam-files, "samtools sort" were used to sort these files and "samtools index" were used to index these files. The resulting files were the following bam and bai files, where the two last numbers (69-74) refer to the 6 different reads that were used in the mapping: 
 
 Serum_ERR1797969_sorted.bam  
-Serum_ERR1797969_sorted.bam.bai
-Serum_ERR1797970_sorted.bam
-Serum_ERR1797970_sorted.bam.bai
+Serum_ERR1797969_sorted.bam.bai  
+Serum_ERR1797970_sorted.bam  
+Serum_ERR1797970_sorted.bam.bai  
 Serum_ERR1797971_sorted.bam  
-Serum_ERR1797971_sorted.bam.bai 
-BH_ERR1797972_sorted.bam 
+Serum_ERR1797971_sorted.bam.bai  
+BH_ERR1797972_sorted.bam  
 BH_ERR1797972_sorted.bam.bai  
 BH_ERR1797973_sorted.bam       
-BH_ERR1797973_sorted.bam.bai 
+BH_ERR1797973_sorted.bam.bai  
 BH_ERR1797974_sorted.bam   
 BH_ERR1797974_sorted.bam.bai    
 
