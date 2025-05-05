@@ -12,6 +12,9 @@ The reads were then preprocessed using Trimmomatic. I created one script to trim
 ### Reads Quality Control
 After the preprocessing the reads were once again quality checked using FASTQC. The results are very similair to what we had before???
 
-### BWA using SAMtools
+### RNA Mapping using BWA
 Then a BWA was performed using SAMtools on what reads??
+
+### Extract mapping information using SAMtools
+SAMtools was then used to extract useful informaton from the RNA mapping performed by BWA. ...
 
