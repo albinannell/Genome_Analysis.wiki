@@ -24,13 +24,17 @@ After the preprocessing, the reads were once again quality checked using FASTQC.
 
 <img width="275" alt="Skärmavbild 2025-05-05 kl  17 51 59" src="https://github.com/user-attachments/assets/fb2b6bf9-a380-4464-894a-9bbaa133fe84" />
 
-If comparing the FASTQC reports for read nr 69 pass 1 before and after trimming it is possible to conclude that they are almost identical. This is true for all reads. The only difference in this case is that the trimmed read has a slightly shorter total sequence. 
+If comparing the FASTQC reports for read nr 69 pass 1 before and after trimming it is possible to conclude that they are almost identical. In general the reads pass and fail the same evaluation modules and this is true for all reads. The only difference in this case is that the trimmed read has a slightly shorter total sequence. 
 
 The likely explanation behind this is that the "raw reads" actually were trimmed before we received them. The word "trim" is in the names of the raw reads which does imply that they already were trimmed. 
 
-Even though some parameters are "bad" according to the FASTQC report that may not matter for the downstream analysis I will perform...?  
+Even though some parameters fail according to the FASTQC report the RNA reads may still be used for RNA mapping. The reads still passes the important basic statistics which evaluates number of reads among other things. It also passes per base sequence quality which implies high base call quality among all positions. It also passes per sequence quality scores where most reads overall have high quality. Furthermore it also passes per base N content and adapter content so no significant adapter contamination is detected. 
 
-(Fundera på vad de olika kvalitetsparametrarna som FASTQC utvärderar betyder och för de parametrar där du har varningar/fails- riskerar detta att skapa problem och isåfall på vilket sätt?))
+The orange warnings include per tile sequence quality. This means that some tiles on the flow cell used for sequencing had slightly lower quality. This is usually not critical unless it is very widespread. Another orange warning is per base sequence content. This refers to that the proportions of A, T, G and C are not balanced across positions. This is normal for RNA-seq and can therefore be ignored. Per sequence GC content is also orange but it is not alarming that it differs slighlty from the expected. It could reflect just reflect biological features. The final orange warning was for sequence length distribution (why))). 
+
+The red crosses which indicates fails or major warnings included sequence duplication levels and overrepresented sequences. High duplication and overrepresentation is normal in RNA-seq since some genes are highly expressed, for example genes that transcribe rRNA.
+
+In general it is normal for FastQC to fail some modules for RNA-seq because of different expression levels (but could also be due to some technical steps). Because it passed more important modules like basic statistics, per base sequence quality, per sequence quality score and adapter content it is my view that the reads can be used in the upcoming RNA mapping steps and further analysis without problems.
 
 Since the trimmed reads are not better than the original raw data reads, the raw data RNA reads for BH and Serum will be used in the downstream analysis.
 
