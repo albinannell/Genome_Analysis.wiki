@@ -12,7 +12,8 @@ Reads preprocessing is about cleaning raw reads before assembly or mapping. Ther
 3. What parameters are of interest when looking into read quality? 
 One parameter is the sequence quality per base, the phred score, where a high phred score corresponds to high probability of the base being correct. Another parameter is the GC-content per sequence.
 
-Genome and Metagenome Assembly 
+### Genome and Metagenome Assembly 
+
 4. What does it mean to assemble genomic reads and what should the output be? 
 It means to reconstruct the original genome from overlapping short and/or long reads. The output should be a set of contigs/scaffolds representing the genome of the organism. Ideally you would like the output to have the same number of contigs as the number of chromosomes or plasmids that the organism has. The output should be in FASTA format.
 
