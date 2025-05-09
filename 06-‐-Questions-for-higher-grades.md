@@ -1,0 +1,188 @@
+## Questions to get a 4: 
+
+### Reads quality control 
+
+1. What is the structure of a FASTQ file? How is the quality of the data stored in the FASTQ files and how are paired reads identified? 
+A FASTQ file has four lines per read where the first line is the sequence identifier that starts with a “@”. The second line contains the raw nucleotide sequence (A, T, G, C). The third line starts with a “-” or “+” and contains the sequence identifier once again. The fourth line contains the quality score (Phred score) encoded using ASCII. A higher score corresponds to a higher confidence in the base call. Paired reads are identified by that a second file is given containing the reverse strands, having the same headers in the same order as the first FASTQ file.
+
+
+2. What is read preprocessing? 
+Reads preprocessing is about cleaning raw reads before assembly or mapping. There are several steps that can be done in this step and some read types require more preprocessing than others. Examples of read preprocessing steps include trimming low-quality ends, removing amplification adapters and removing contaminants from the data.
+
+3. What parameters are of interest when looking into read quality? 
+One parameter is the sequence quality per base, the phred score, where a high phred score corresponds to high probability of the base being correct. Another parameter is the GC-content per sequence.
+
+Genome and Metagenome Assembly 
+4. What does it mean to assemble genomic reads and what should the output be? 
+It means to reconstruct the original genome from overlapping short and/or long reads. The output should be a set of contigs/scaffolds representing the genome of the organism. Ideally you would like the output to have the same number of contigs as the number of chromosomes or plasmids that the organism has. The output should be in FASTA format.
+
+
+5. What information can you get from the plots and reports given by the assembler (if you get any)? 
+You can get the number of contigs and scaffolds, the largest contig, statistics like N50 and N90 and coverage statistics. You can also get information about the total assembly length and GC-content of the assembly.
+
+6. What intermediate steps generate informative output about the assembly? 
+When using Canu it first does read correction (a form of preprocessing step) which improves the accuracy of the raw data. The reads are then trimmed to remove adapters, low quality regions and short reads. Then the genome is assembled. All of these intermediate steps produce data about error rates, quality of reads, graph complexity among other things which are stored in log files.
+((Error correction steps?
+De brujin graphs?
+K-mers?))
+
+7. How many contigs do you expect? How many do you obtain? 
+I expect the output to have the same number of contigs as the number of chromosomes or plasmids that the organism has. I obtained 8 contigs when running Canu on PacBio data. According to the article (article 1) the organism has 1 chromosome and 6 plasmids. Canu has therefore identified one contig “two much”, but that is not unusual. This can be due to sequencing errors, repeats or low coverage. The number therefore depends on the quality of the data, the read length, the assembler and the genome complexity. 
+
+8. What are “contigs”, “unitigs” and “scaffolds”? 
+A contig is a continuous sequence assembled without any gaps.
+A unitig is a stretch of a DNA-sequence, where all reads agree on one path, and there are no conflicting paths based on the read data.
+A scaffold is an ordered and oriented set of contigs, with gaps (Ns) between them
+
+
+9. Do you expect the same result between different assemblers, for the same data? 
+I do not necessarily expect the same result from the different assemblers. Different assemblers use different algorithms and use varying parameters and error correction methods. Therefore the result can vary in contig number, length and N50 among other things.
+
+10. What does it mean that coverage of a genome is 98% at depth of 40X? 
+It means that 98% of all base positions in the genome are covered by at least 40 reads.
+
+11. Would you expect to see other letters than A, T, G, C in the DNA sequence of an assembly? If so, what would they mean? 
+Yes, other letters are possible. In that case, they represent that the true base is unknown. N means that i could be A, T, C or G and other letters like R says that it could be either A or G.
+
+
+### Assembly evaluation 
+
+12. What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three. 
+N50: The length of a contig such that 50% of the genome consists of contigs of this size or longer.
+L50: The count of the smallest number of contigs that is needed to reach 50% of the genome length.
+Total length: The total length of the assembly. Ideally it should match the expected genome size.
+
+13. How does your assembly compare with the reference assembly? What could have caused the differences? 
+My assembly contains 8 contigs (Canu assembly using PacBio data) while the reference assembly contains 1 chromosome and 6 plasmids. The extra contig I’ve got can be the result of that another assembler was used, other parameters were used etc. The total length of the assembled genome was 3,120,557 base pairs in my case and the longest contig was 2,763,567 base pairs. That corresponds well to the article which states that the chromosome has a length of 2,765,010 bp.
+
+14. Do you think your assembly is better/worse than the public one? 
+I would guess that my assembly is worse than the public one since I only tested using two assemblers and used very basic variables when running the algorithm.
+
+
+### Annotation 
+
+18. What is the difference between structural and functional annotation? 
+
+19. What types of features are detected by the software? Would you trust the prediction of some features over others and why? 
+
+20. Why is it more difficult to do the functional annotation in eukaryotic genomes? 
+
+21. How can you evaluate the quality of the obtained functional annotation? Homology search 
+
+22. What available variants of Blast+ are out there and what type of query/database do they use? 
+
+23. How relevant is the output format that you choose? 
+
+
+### Mapping 
+
+25. What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files? 
+
+26. What percentage of your reads map back to your contigs? Why do you think that is? 
+
+27. What do you interpret from your read coverage differences across the genome? 
+
+28. Do you see big differences between replicates? 
+
+
+### Read counting 
+
+30. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
+
+
+### Expression analyses 
+
+31. If your expression results differ from those in the published article, why could it be? 
+
+32. How do the different samples and replicates cluster together? 
+
+33. How did you sort your differential expression results? Why? 
+
+34. Do you need a normalization step? What would you normalize against? Does DESeq do it? 
+
+
+## Questions to get a 5: 
+
+### Reads quality control 
+
+1. How is the quality of your data? 
+(Illumina, PacBio and Nanopore? Have only done FASTQC on Illumina)
+When doing FastQC on the Illumina data the per-base quality scores were consistently high (above Q30). GC content was 37% for both forward and reverse Illumina reads and no sequence was flagged as poor quality. Therefore the quality of the Illumina data seems to be of high quality.
+
+
+2. How important is read preprocessing for downstream analyses and why? 
+Read preprocessing removes adapters and low-quality regions and therefore prevents errors in downstream analyses such as assembly, mapping or annotation. It is very important for de novo assembly.
+
+3. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses? 
+Low-quality-bases at read ends (especially in Illumina) can generate failures. Other sources can be adapter contamination, poor GC distribution and overrepresented sequences such as primers or repeats. These issues can cause poor assemblies, misaligned reads and incorrect annotations.
+
+### Reads preprocessing 
+
+4. How many reads have been discarded after trimming? 
+After preprocessing the Ilumina data for genome assembly with Trimmomatic 99.98% of the input read pairs survived. The discarded reads were all on the reverse strand, meaning that all forward reads survived the trimming but 0.02% of the reverse reads were discarded.
+
+RNA data?
+
+5. How can this affect your future analyses and results? 
+The reason for the trimming to trim such a small part of the DNA reads was because the data had already been trimmed actually. Because the trim was so small the future analyses won’t be affected very much in this case.
+
+RNA data?
+
+6. How is the quality of your data after trimming? 
+The quality of the data after trimming was once again evaluated using FastQC. However, the quality report after trimming was actually worse than the report before trimming. This is likely because the data was not raw, but instead trimmed from the beginning. 
+
+RNA data?
+
+
+7. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why? 
+I chose the following quality thresholds for the parameters:
+Leading: 3
+Trailing: 3
+Slidingwindow: 4:15
+The quality threshold for leading and trailing were chosen to 3 since that means that Trimmomatic removes low-quality bases from the start, and does the same for the end. A slidingwindow of 4:15 means that it trims when a 4-base window drops below Q15.
+
+RNA data?
+
+
+
+### Genome Assembly 
+
+8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer? 
+K-mers are short DNA sequences of length k used in assembly graphs. Small k-mers are better for low coverage and tolerates more errors. However it increases graph complexity and leads to more false connections. A large k-mer reduces the number of false paths in the graph but may miss overlaps in low-coverage regions.
+
+
+9. Some assemblers can include a read-correction step before doing the assembly. What is this step doing? 
+This step identifies and corrects sequencing errors. It uses the frequency of k-mers and overlaps to find and fix mismatches or insertions, which increases the accuracy of the assembly.
+
+
+### Annotation
+ 
+10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
+
+11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? Binning evaluation 
+
+12. What is the difference between the estimates of “contamination” and “heterogeneity”? 
+
+13. Is it useful to have a rough ID of your assembled genome? Why? 
+
+
+### Homology search 
+
+14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches? 
+
+
+### Mapping 
+
+15. What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
+
+16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping? 
+
+
+### Expression analyses 
+
+17. What effect and implications does the p-value selection have on the expression results? 
+
+18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant? 
+
+19. What would you do to increase the statistical power of your expression analysis?
+
