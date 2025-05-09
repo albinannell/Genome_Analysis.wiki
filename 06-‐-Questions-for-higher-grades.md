@@ -68,7 +68,9 @@ I would guess that my assembly is worse than the public one since I only tested 
 
 20. Why is it more difficult to do the functional annotation in eukaryotic genomes? 
 
-21. How can you evaluate the quality of the obtained functional annotation? Homology search 
+21. How can you evaluate the quality of the obtained functional annotation? 
+
+### Homology search 
 
 22. What available variants of Blast+ are out there and what type of query/database do they use? 
 
@@ -80,9 +82,20 @@ I would guess that my assembly is worse than the public one since I only tested 
 25. What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files? 
 SAM files stands for sequence alignment map files and are text-files that contain information about how well reads align to a reference genome or assembly. More specifically they include the read name, a description of the alignment, the read quality, mapping positions and uniqueness of the alignment among othe things. BAM files are the binary (compressed) version of SAM files which are much smaller in size and indexed. This makes them take upp less storage space, and are faster to work with when continuing and doing more analysis like read counting.
 
-26. What percentage of your reads map back to your contigs? Why do you think that is? 
+26. What percentage of your reads map back to your contigs? Why do you think that is?
+For all replicates for both BH and Serum between 98.25% and 98.65% of the reads map back to the genome assembly by PacBio. The high mapping rate indicates that the assembly is highly complete and representative of the real genome. It is normal for a small fraction of the reads to not map which can be due to several factors. There could be sequencing errors in the reads or there could be incomplete regions or gaps in the assembly. BWA might have discarded those reads if they were below a certain mapping threshold. 
 
 27. What do you interpret from your read coverage differences across the genome? 
+
+samtools coverage djbcjbs.bam
+
+DNA: you want jämnt coverage
+
+RMA: (my case) you will get variying coverage. Some rna will not be expressed at all and some very much
+
+<img width="861" alt="Skärmavbild 2025-05-09 kl  11 54 08" src="https://github.com/user-attachments/assets/6eb5e79d-b57e-4b7a-9cb6-2031dd2a850c" />
+
+tolka detta?
 
 28. Do you see big differences between replicates? 
 
