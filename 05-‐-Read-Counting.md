@@ -6,7 +6,7 @@ After having performed the RNA mapping using BWA and gotten the sorted and index
 
 When running the Htseq at first it resulted in an error since the .gff-file "pacbio_annotation.gff" it needed from the annotation step was inconsitent. I therefore removed all inconsistent rows in pacbio_annotation.gff with the following command: 
 
-grep -P '^\s*#|^\S+\t\S+\t\S+\t\d+\t\d+\t\S+\t[+-\.]\t\S+\t\S+' /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation.gff \
-> /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation_cleaned.gff
+`grep -P '^\s*#|^\S+\t\S+\t\S+\t\d+\t\d+\t\S+\t[+-\.]\t\S+\t\S+' /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation.gff \
+> /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation_cleaned.gff`
 
 This produced a new version of the .gff-file which was consistent for all rows. The file "pacbio_annotation_cleaned.gff" was then used to perform read counting along with the .bam files from the mapping stage.
