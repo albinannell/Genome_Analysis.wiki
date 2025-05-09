@@ -4,11 +4,9 @@ RNA mapping need to be done where the RNA data is mapped towards the assembled P
 
 Then read counting is performed in order to map how many reads that map to genes using the output from mapping and annotation. Finally a differential expression analysis can be performed using the output from the read counting.
 
-## RNA Mapping
-
 The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 paired end reads for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
 
-### Reads Quality Control
+## Reads Quality Control
 The quality of the RNA reads was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
 
 <img width="650" alt="Skärmavbild 2025-05-05 kl  17 53 58" src="https://github.com/user-attachments/assets/bcf79506-8285-425d-8d86-d9103e411557" />
@@ -17,10 +15,10 @@ The quality of the RNA reads was assessed using FASTQC. In total 12 different FA
 
 As can be seen in the above pictures some aspects of from the report are good but some are not "good". The basic statistics, per base sequence quality, per sequence quality scores, per base N content and adapter content are good according to this FASTQC report. This is true for all 12 reads and FASTQC reports. (Some others also has more aspects that are good)
 
-### Reads Preprocessing
+## Reads Preprocessing
 The reads were then preprocessed using Trimmomatic, in the hope of recieving better FASTQC results. I created one script to trim the reads from BH and one script to trim the reads from Serum.
 
-### Reads Quality Control
+## Reads Quality Control
 After the preprocessing, the reads were once again quality checked using FASTQC. Once again 12 FASTQC reports were created were the report for the trimmed read nr 69 pass 1 can be seen below
 
 <img width="850" alt="Skärmavbild 2025-05-05 kl  17 51 22" src="https://github.com/user-attachments/assets/49aed827-1270-4936-97ee-b29534a3811c" />
@@ -41,7 +39,8 @@ In general it is normal for FastQC to fail some modules for RNA-seq because of d
 
 Since the trimmed reads are not better than the original raw data reads, the raw data RNA reads for BH and Serum will be used in the downstream analysis.
 
-## RNA Mapping using BWA
+## RNA Mapping 
+
 A script was then created where BWA was used to map the reads (both from BH and Serum) towards the assembled genome by pacbio DNA reads. Within the same script SAMtools was the used to create a sorted BAM-file. To avoid outputting heavy intermediate files in SAM-format, all SAM-tools commands were piped in one pipeline within the script. "samtools view" were used to create bam-files, "samtools sort" were used to sort these files and "samtools index" were used to index these files. The resulting files were the following bam and bai files, where the two last numbers (69-74) refer to the 6 different reads that were used in the mapping: 
 
 Serum_ERR1797969_sorted.bam  
@@ -58,9 +57,7 @@ BH_ERR1797974_sorted.bam
 BH_ERR1797974_sorted.bam.bai    
 
 
-## Read Counting
-
-### Read counting using Htseq
+## Read Counting 
 
 After having performed the RNA mapping using BWA and gotten the sorted and indexed bam and bai-files the next step is to perform read counting. This process is performed by using Htseq which is a Python package that counts reads that map on genomic features. More specifically it counts the amount of reads that maps against each gene
 
@@ -69,7 +66,6 @@ When running the Htseq at first it resulted in an error since the .gff-file "pac
 <pre> ``` grep -P '^\s*#|^\S+\t\S+\t\S+\t\d+\t\d+\t\S+\t[+-.]\t\S+\t\S+' \ /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation.gff \ > /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation_cleaned.gff ``` </pre>
 
 This produced a new version of the .gff-file which was consistent for all rows. The file "pacbio_annotation_cleaned.gff" was then used to perform read counting along with the .bam files from the mapping stage.
-
 
 
 ## Differential Expression Analysis
