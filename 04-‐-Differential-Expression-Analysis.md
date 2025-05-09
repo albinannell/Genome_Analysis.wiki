@@ -1,12 +1,15 @@
-## RNA Mapping
+## Differential Expression Analysis
 
 ### Background
-The goal with this section is to perform RNA mapping where the RNA data is mapped towards the assembled PacBio genome.
+The goal with this section is to do a differential expression analysis. To do this, first 
+RNA mapping need to be done where the RNA data is mapped towards the assembled PacBio genome.
 
 The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 paired end reads for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
 
+Then read counting is performed in order to map how many reads that map to genes using the output from mapping and annotation. Finally a differential expression analysis can be performed using the output from the read counting.
+
 ### Reads Quality Control
-The quality was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
+The quality of the RNA reads was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
 
 <img width="650" alt="Skärmavbild 2025-05-05 kl  17 53 58" src="https://github.com/user-attachments/assets/bcf79506-8285-425d-8d86-d9103e411557" />
 
@@ -38,7 +41,7 @@ In general it is normal for FastQC to fail some modules for RNA-seq because of d
 
 Since the trimmed reads are not better than the original raw data reads, the raw data RNA reads for BH and Serum will be used in the downstream analysis.
 
-### RNA Mapping using BWA
+## RNA Mapping using BWA
 A script was then created where BWA was used to map the reads (both from BH and Serum) towards the assembled genome by pacbio DNA reads. Within the same script SAMtools was the used to create a sorted BAM-file. To avoid outputting heavy intermediate files in SAM-format, all SAM-tools commands were piped in one pipeline within the script. "samtools view" were used to create bam-files, "samtools sort" were used to sort these files and "samtools index" were used to index these files. The resulting files were the following bam and bai files, where the two last numbers (69-74) refer to the 6 different reads that were used in the mapping: 
 
 Serum_ERR1797969_sorted.bam  
