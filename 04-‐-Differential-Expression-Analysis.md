@@ -69,9 +69,11 @@ This produced a new version of the .gff-file which was consistent for all rows. 
 
 
 ## Differential Expression Analysis
-The next step was to perform a differential expression analysis using DeSeq2. It uses the count table (with the number of reads mapped to each gene) from the read counting step. DeSeq2 is an R package in Bioconductor.
+The next step was to perform a differential expression analysis between rich medium (BH) and heat-inactivated serum (Serum). Differential expression analysis uses the count table (with the number of reads mapped to each gene) from the read counting step as input. 
 
-I created one .R-file containing the script for DeSeq2 and another file making it run as an sbatch file on uppmax.
+DeSeq2 is a R package in Bioconductor which was used to perform the differential expression analysis. I created one .R-file containing the script for DeSeq2 and another file making it run as an sbatch file on uppmax.
+
+This was the result
 
 
 
