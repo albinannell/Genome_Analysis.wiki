@@ -1,12 +1,12 @@
-## Differential Expression Analysis
-
-### Background
+## Background
 The goal with this section is to do a differential expression analysis. To do this, first 
 RNA mapping need to be done where the RNA data is mapped towards the assembled PacBio genome.
 
-The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 paired end reads for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
-
 Then read counting is performed in order to map how many reads that map to genes using the output from mapping and annotation. Finally a differential expression analysis can be performed using the output from the read counting.
+
+## RNA Mapping
+
+The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 paired end reads for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
 
 ### Reads Quality Control
 The quality of the RNA reads was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
