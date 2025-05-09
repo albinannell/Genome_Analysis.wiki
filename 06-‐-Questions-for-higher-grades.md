@@ -78,6 +78,7 @@ I would guess that my assembly is worse than the public one since I only tested 
 ### Mapping 
 
 25. What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files? 
+SAM files stands for sequence alignment map files and are text-files that contain information about how well reads align to a reference genome or assembly. More specifically they include the read name, a description of the alignment, the read quality, mapping positions and uniqueness of the alignment among othe things. BAM files are the binary (compressed) version of SAM files which are much smaller in size and indexed. This makes them take upp less storage space, and are faster to work with when continuing and doing more analysis like read counting.
 
 26. What percentage of your reads map back to your contigs? Why do you think that is? 
 
