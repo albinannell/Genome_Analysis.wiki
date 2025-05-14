@@ -69,7 +69,7 @@ This produced a new version of the .gff-file which was consistent for all rows. 
 
 
 ## Differential Expression Analysis
-The next step was to perform a differential expression analysis between rich medium (BH) and heat-inactivated serum (Serum). Differential expression analysis uses the count table (with the number of reads mapped to each gene) from the read counting step as input. 
+The next step was to perform a differential expression analysis between rich medium (BHI) and heat-inactivated serum (Serum). Differential expression analysis uses the count table (with the number of reads mapped to each gene) from the read counting step as input. 
 
 DeSeq2 is a R package in Bioconductor which was used to perform the differential expression analysis. I created one .R-file called deseq2_analysis.R containing the script for DeSeq2 which I then ran locally using the following commands: 
 
@@ -83,7 +83,7 @@ From running the script I got three files, one file called deseq2_results.tsv co
 
 <img width="1269" alt="Skärmavbild 2025-05-14 kl  10 58 56" src="https://github.com/user-attachments/assets/eb66dab3-98b1-4b6c-9fa9-c7765bca67ed" />
 
-PCA-plot showing how the samples of BH cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they have different expression profiles.
+PCA-plot showing how the samples of BHI cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they have different expression profiles.
 
 ### Finding genes that were differently expressed
 
@@ -91,7 +91,7 @@ To analyze further which genes that are the most differently expressed I sorted 
 
 `(head -n 1 deseq2_results.csv && tail -n +2 deseq2_results.csv | LC_ALL=C sort -t, -k3,3n) > sorted_deseq2_results.csv`
 
-Thde log2FoldChange represents the fold change in gene expression between the two conditions Serum and BH on a log2 scale. Positive values of log2FoldChange indicates that the gene is more expressed in the Serum condition compared to the BH condition. Negative values values means that the gene is less expressed in the Serum condition compared to in the BH condition.
+Thde log2FoldChange represents the fold change in gene expression between the two conditions Serum and BHI on a log2 scale. Positive values of log2FoldChange indicates that the gene is more expressed in the Serum condition compared to the BH condition. Negative values values means that the gene is less expressed in the Serum condition compared to in the BH condition.
 
 The rows where log2FoldChange had the largest negative value were:
 
@@ -103,7 +103,7 @@ The rows where log2FoldChange had the largest positive value were:
 
 To make sure these genes show statistical significance in regards to them being differently expressed the padj values were analyzed. Since all padj-values are below 0.05 for the top 10 genes with the highest positive and negative values of log2FoldChange they are all considered significant.
 
-The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. The following table include information about the three genes that had highest negative log2FoldChange-values. It means that the genes that were least expressed in Serum compared to in BH.
+The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. The following table include information about the three genes that had highest negative log2FoldChange-values. It means that the genes that were least expressed in Serum compared to in BHI.
 
 | ID              | Start position | End position | Name     | Function                                      |
 |----------------|----------------|--------------|----------|-----------------------------------------------|
@@ -111,7 +111,7 @@ The geneID was then used to look up the function of the genes using the annotati
 | EFEADKAH_00839 | 828343         | 828567       | acpA     | Acyl carrier protein                          |
 | EFEADKAH_00838 | 827319         | 828236       | fabD     | Malonyl CoA-acyl carrier protein transacylase |
 
-The following table include information about the three genes that had highest positve log2FoldChange-values. It means that these genes were the most expressed in Serum compared to in BH.
+The following table include information about the three genes that had highest positve log2FoldChange-values. It means that these genes were the most expressed in Serum compared to in BHI.
 
 | ID              | Start position | End position | Name  | Function                                                             |
 |----------------|----------------|--------------|-------|----------------------------------------------------------------------|
@@ -137,4 +137,8 @@ The article says that "a gene cluster in purine biosynthesis was among the most 
 
 According to the article, other studies have shown that purine biosyntesis is important growth in Serum for 
 E. coli and S pyogenes, making it not surprising that it seems to be of importance for E. faecium as well. The article also mentions that in many types of bacteria nucleotide biosynthesis contributes importantly to the virulence. The ability to de novo synthesize nucleotides appear to be essential for a pathogen spreading through the blood. My results, along with the results from the article, indicates that de novo synthesis of nucleotides is important for E. faecium growth in blood as well. As the article concludes, the proteins encoded by these genes can serve as target in the development of novel anti-infective medicines to treat bloodstream-infections by E. faecium. 
+
+### Biological discussion
+
+Bacteria that grow rapidly require a constant supply of nucleotides (purines and pyrimidines for DNA replication, RNA transcription and for getting energy (ATP, GTP). In a rich medium like BHI, which likely contains dead cells and microbial lysis (which contains extracellular nucleotides), there is no need to synthesize nucloetides de novo. However, the bloostream is poor in free nucleotides which results in that E. faecium has to synthesize these nucleotides de novo in order to survive and replicate
 
