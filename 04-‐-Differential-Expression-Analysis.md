@@ -83,7 +83,16 @@ From running the script I got three files, one file called deseq2_results.tsv co
 
 <img width="1269" alt="Skärmavbild 2025-05-14 kl  10 58 56" src="https://github.com/user-attachments/assets/eb66dab3-98b1-4b6c-9fa9-c7765bca67ed" />
 
-PCA-plot showing how the samples of BH cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they are 
+PCA-plot showing how the samples of BH cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they have different expression profiles.
+
+To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command:
+
+`(head -n 1 deseq2_results.tsv && tail -n +2 deseq2_results.tsv | sort -k 2 -n -t $'\t') > sorted_deseq2_results.tsv`
+
+I then filtered out the rows with a p-value above 0.05 with the following command:
+
+`(head -n 1 sorted_deseq2_results.tsv && awk -F'\t' '$5 <= 0.05' sorted_deseq2_results.tsv | tail -n +2) > filtered_sorted_deseq2_results.tsv`
+
 
 
 
