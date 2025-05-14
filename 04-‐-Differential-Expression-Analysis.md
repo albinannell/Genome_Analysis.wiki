@@ -1,4 +1,4 @@
-## Background
+## 4.1 Background
 The goal with this section is to do a differential expression analysis. To do this, first 
 RNA mapping is done where the RNA data is mapped towards the assembled PacBio genome.
 
@@ -6,7 +6,7 @@ Then read counting is performed in order to map how many reads that map to genes
 
 The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 biological replicates (paired end reads) for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
 
-## Reads Quality Control
+## 4.2 Reads Quality Control
 The quality of the RNA reads was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
 
 <img width="650" alt="Skärmavbild 2025-05-05 kl  17 53 58" src="https://github.com/user-attachments/assets/bcf79506-8285-425d-8d86-d9103e411557" />
@@ -15,10 +15,10 @@ The quality of the RNA reads was assessed using FASTQC. In total 12 different FA
 
 As can be seen in the above pictures some aspects of from the report are good but some are not "good". The basic statistics, per base sequence quality, per sequence quality scores, per base N content and adapter content are good according to this FASTQC report. This is true for all 12 reads and FASTQC reports. (Some others also has more aspects that are good)
 
-## Reads Preprocessing
+## 4.3 Reads Preprocessing
 The reads were then preprocessed using Trimmomatic, in the hope of recieving better FASTQC results. I created one script to trim the reads from BH and one script to trim the reads from Serum.
 
-## Reads Quality Control
+## 4.4 Reads Quality Control
 After the preprocessing, the reads were once again quality checked using FASTQC. Once again 12 FASTQC reports were created were the report for the trimmed read nr 69 pass 1 can be seen below
 
 <img width="850" alt="Skärmavbild 2025-05-05 kl  17 51 22" src="https://github.com/user-attachments/assets/49aed827-1270-4936-97ee-b29534a3811c" />
@@ -39,7 +39,7 @@ In general it is normal for FastQC to fail some modules for RNA-seq because of d
 
 Since the trimmed reads are not better than the original raw data reads, the raw data RNA reads for BH and Serum will be used in the downstream analysis.
 
-## RNA Mapping 
+## 4.5 RNA Mapping 
 
 A script was then created where BWA was used to map the reads (both from BH and Serum) towards the assembled genome by pacbio DNA reads. Within the same script SAMtools was the used to create a sorted BAM-file. To avoid outputting heavy intermediate files in SAM-format, all SAM-tools commands were piped in one pipeline within the script. "samtools view" were used to create bam-files, "samtools sort" were used to sort these files and "samtools index" were used to index these files. The resulting files were the following bam and bai files, where the two last numbers (69-74) refer to the 6 different reads that were used in the mapping: 
 
@@ -57,7 +57,7 @@ BH_ERR1797974_sorted.bam
 BH_ERR1797974_sorted.bam.bai    
 
 
-## Read Counting 
+## 4.6 Read Counting 
 
 After having performed the RNA mapping using BWA and gotten the sorted and indexed bam and bai-files the next step is to perform read counting. This process is performed by using Htseq which is a Python package that counts reads that map on genomic features. More specifically it counts the amount of reads that maps against each gene
 
@@ -68,7 +68,7 @@ When running the Htseq at first it resulted in an error since the .gff-file "pac
 This produced a new version of the .gff-file which was consistent for all rows. The file "pacbio_annotation_cleaned.gff" was then used to perform read counting along with the .bam files from the mapping stage.
 
 
-## Differential Expression Analysis
+## 4.7 Differential Expression Analysis
 The next step was to perform a differential expression analysis between rich medium (BHI) and heat-inactivated serum (Serum). Differential expression analysis uses the count table (with the number of reads mapped to each gene) from the read counting step as input. 
 
 DeSeq2 is a R package in Bioconductor which was used to perform the differential expression analysis. I created one .R-file called deseq2_analysis.R containing the script for DeSeq2 which I then ran locally using the following commands: 
@@ -85,7 +85,7 @@ From running the script I got three files, one file called deseq2_results.tsv co
 
 PCA-plot showing how the samples of BHI cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they have different expression profiles.
 
-### Finding genes that were differently expressed
+### 4.7.1 Finding genes that were differently expressed
 
 To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command. It sorts the csv-file based on the third column "log2FoldChange".
 
@@ -119,7 +119,7 @@ The following table include information about the three genes that had highest p
 | EFEADKAH_00587 | 581007         | 581678       | purQ  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
 | EFEADKAH_00589 | 581934         | 582662       | purC  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
 
-### Comparison with article
+### 4.7.2 Comparison with article
 
 It is interesting to compare these genes with the genes they found were differently expressed in the original article. The genes that were least expressed in Serum compared to BH were the following according to the article.
 
@@ -138,7 +138,7 @@ The article says that "a gene cluster in purine biosynthesis was among the most 
 According to the article, other studies have shown that purine biosyntesis is important growth in Serum for 
 E. coli and S pyogenes, making it not surprising that it seems to be of importance for E. faecium as well. The article also mentions that in many types of bacteria nucleotide biosynthesis contributes importantly to the virulence. The ability to de novo synthesize nucleotides appear to be essential for a pathogen spreading through the blood. My results, along with the results from the article, indicates that de novo synthesis of nucleotides is important for E. faecium growth in blood as well. As the article concludes, the proteins encoded by these genes can serve as target in the development of novel anti-infective medicines to treat bloodstream-infections by E. faecium. 
 
-### Biological discussion
+### 4.7.3 Biological discussion
 
 Bacteria that grow rapidly require a constant supply of nucleotides (purines and pyrimidines for DNA replication, RNA transcription and for getting energy (ATP, GTP). In a rich medium like BHI, which likely contains dead cells and microbial lysis (which contains extracellular nucleotides), there is no need to synthesize nucloetides de novo. However, the bloostream is poor in free nucleotides which results in that E. faecium has to synthesize these nucleotides de novo in order to survive and replicate
 
