@@ -1,6 +1,6 @@
 ## Background
 The goal with this section is to do a differential expression analysis. To do this, first 
-RNA mapping need to be done where the RNA data is mapped towards the assembled PacBio genome.
+RNA mapping is done where the RNA data is mapped towards the assembled PacBio genome.
 
 Then read counting is performed in order to map how many reads that map to genes using the output from mapping and annotation. Finally a differential expression analysis can be performed using the output from the read counting.
 
