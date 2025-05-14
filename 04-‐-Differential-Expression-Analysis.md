@@ -61,7 +61,7 @@ BH_ERR1797974_sorted.bam.bai
 
 After having performed the RNA mapping using BWA and gotten the sorted and indexed bam and bai-files the next step is to perform read counting. This process is performed by using Htseq which is a Python package that counts reads that map on genomic features. More specifically it counts the amount of reads that maps against each gene
 
-When running the Htseq at first it resulted in an error since the .gff-file "pacbio_annotation.gff" it needed from the annotation step was inconsitent. I therefore removed all inconsistent rows in pacbio_annotation.gff with the following command: 
+When running the Htseq at first it resulted in an error since the .gff-file "pacbio_annotation.gff" it needed from the annotation step was inconsitent. I therefore removed all inconsistent rows in pacbio_annotation.gff with the following command to transform it to look like a gtf file: 
 
 <pre> ``` grep -P '^\s*#|^\S+\t\S+\t\S+\t\d+\t\d+\t\S+\t[+-.]\t\S+\t\S+' \ /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation.gff \ > /home/alan4480/genome_analysis/Genome_Analysis/analyses/04_annotation/pacbio_annotation_cleaned.gff ``` </pre>
 
