@@ -87,13 +87,17 @@ PCA-plot showing how the samples of BH cluster together and Serum cluster togeth
 
 To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command:
 
-`(head -n 1 deseq2_results.tsv && tail -n +2 deseq2_results.tsv | sort -k 2 -n -t $'\t') > sorted_deseq2_results.tsv`
+`(head -n 1 deseq2_results.csv && tail -n +2 deseq2_results.csv | LC_ALL=C sort -t, -k3,3n) > sorted_deseq2_results.csv`
 
-I then filtered out the rows with a p-value above 0.05 with the following command:
+The rows where log2FoldChange had the largest negative value were:
 
-`(head -n 1 sorted_deseq2_results.tsv && awk -F'\t' '$5 <= 0.05' sorted_deseq2_results.tsv | tail -n +2) > filtered_sorted_deseq2_results.tsv`
+<img width="946" alt="Skärmavbild 2025-05-14 kl  15 29 48" src="https://github.com/user-attachments/assets/2fe47c0b-cab4-423a-99b0-183222a03784" />
 
+The rows where log2FoldChange had the largest positive value were:
 
+<img width="941" alt="Skärmavbild 2025-05-14 kl  15 30 45" src="https://github.com/user-attachments/assets/448299db-7bf0-4964-b991-a1c65b25b5b0" />
+
+The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. 
 
 
 
