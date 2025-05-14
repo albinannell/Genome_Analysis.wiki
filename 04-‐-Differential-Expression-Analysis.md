@@ -133,6 +133,6 @@ The genes that were most expressed in Serum compared to BH were the following ac
 
 It can be seen that the genes I found were most differently expressed are not the same as the article found. However, the top genes were all within the pur-family for both my results and from the article. All genes within this family are involved in the biosynthesis of purines (such as adenine and guanine). 
 
-The article says that "a gene cluster in purine biosynthesis was among the most upregulated genes in E. faecium E745 upon growth in serum" which aligns with my findings.   
+The article says that "a gene cluster in purine biosynthesis was among the most upregulated genes in E. faecium E745 upon growth in serum" which aligns with my findings. The genes I found to be most upregulated purQ,S and C are all next to each other which can be seen by their start and stop positions. This is also confirmed at fig2B in ther article were they are shown. From that picture it is also possible to see that puL   
 
 
