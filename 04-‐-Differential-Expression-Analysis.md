@@ -97,6 +97,8 @@ The rows where log2FoldChange had the largest positive value were:
 
 <img width="941" alt="Skärmavbild 2025-05-14 kl  15 30 45" src="https://github.com/user-attachments/assets/448299db-7bf0-4964-b991-a1c65b25b5b0" />
 
+To make sure these genes show statistical significance in regards to them being differently expressed the padj values were analyzed. Since all padj-values are below 0.05 for the top 10 genes with the highest positive and negative values of log2FoldChange they are all considered significant.
+
 The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. 
 
 
