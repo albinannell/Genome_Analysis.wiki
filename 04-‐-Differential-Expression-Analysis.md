@@ -71,9 +71,17 @@ This produced a new version of the .gff-file which was consistent for all rows. 
 ## Differential Expression Analysis
 The next step was to perform a differential expression analysis between rich medium (BH) and heat-inactivated serum (Serum). Differential expression analysis uses the count table (with the number of reads mapped to each gene) from the read counting step as input. 
 
-DeSeq2 is a R package in Bioconductor which was used to perform the differential expression analysis. I created one .R-file containing the script for DeSeq2 and another file making it run as an sbatch file on uppmax.
+DeSeq2 is a R package in Bioconductor which was used to perform the differential expression analysis. I created one .R-file called deseq2_analysis.R containing the script for DeSeq2 which I then ran locally using the following commands: 
 
-This was the result
+module load bioinfo-tools
+module load R_packages/4.3.1
+Rscript deseq2_analysis.R
+
+From running the script I got three files, one file called deseq2_results.tsv containing a table of genes with statistical metrics to tell me which genes that are significantly expressed between the two conditions. I also got a PCA-plot that shows how the samples cluster by condition. See the picture below.
+
+<img width="1252" alt="Skärmavbild 2025-05-14 kl  10 58 06" src="https://github.com/user-attachments/assets/eff62fbb-2d0b-4f72-ad43-1ba6ed9a6dba" />
+
+
 
 
 
