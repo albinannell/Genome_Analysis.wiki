@@ -104,6 +104,19 @@ tolka detta?
 
 30. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
+For all replicates for both BH and Serum I created a histogram showing the read counts per gene. The replicates of BH and Serum had very similair read count histograms respectively but BH and Serum differed a bit. This is the read count histogram for Serum_ERR1797969:
+
+<img width="805" alt="Skärmavbild 2025-05-14 kl  11 38 14" src="https://github.com/user-attachments/assets/8f0f3458-6782-4bb1-bc98-40bb900d631b" />
+
+It can be seen that most genes are not expressed (as there is a large peak at read count 0). This is normal for RNA-seq as most genes should not be expressed or very low expressed at a certain condition in a given cell. Only a few genes have very high read counts and are expressed a lot, which is also what we expect.
+
+How many counts that indicate that a gene is expressed can vary but the read count should roughly be at least 10 for a gene to be expressed. In the graph above a few genes were highly expressed reaching read count over 100 000. 
+
+The following graph shows the read count histogram for BH_ERR1797972
+
+<img width="776" alt="Skärmavbild 2025-05-14 kl  11 28 56" src="https://github.com/user-attachments/assets/4ef1d04e-40c3-4488-a520-03e3c277a932" />
+
+The overall shape of the histogram is similair but it can be seen that the read counts are a bit different for some genes which are expressed in much higher amounts than in Serum. This indicated that some genes are differently expressed between BH and Serum.
 
 ### Expression analyses 
 
