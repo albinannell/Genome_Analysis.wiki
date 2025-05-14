@@ -117,8 +117,9 @@ The following table include information about the three genes that had highest p
 | EFEADKAH_00587 | 581007         | 581678       | purQ  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
 | EFEADKAH_00589 | 581934         | 582662       | purC  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
 
-It is interesting to compare these genes with the genes they found were differently expressed in the article.
+It is interesting to compare these genes with the genes they found were differently expressed in the original article. The genes that were least expressed in Serum compared to BH were the following
 
+<img width="1011" alt="Skärmavbild 2025-05-14 kl  18 12 58" src="https://github.com/user-attachments/assets/71035858-fa8d-4c2d-914b-5bc4437b96f2" />
 
 
 
