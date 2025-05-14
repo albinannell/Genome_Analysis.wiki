@@ -74,7 +74,9 @@ The next step was to perform a differential expression analysis between rich med
 DeSeq2 is a R package in Bioconductor which was used to perform the differential expression analysis. I created one .R-file called deseq2_analysis.R containing the script for DeSeq2 which I then ran locally using the following commands: 
 
 `module load bioinfo-tools`
+
 `module load R_packages/4.3.1`
+
 `Rscript deseq2_analysis.R`
 
 From running the script I got three files, one file called deseq2_results.tsv containing a table of genes with statistical metrics to tell me which genes that are significantly expressed between the two conditions. I also got a PCA-plot that shows how the samples cluster by condition. See the picture below.
