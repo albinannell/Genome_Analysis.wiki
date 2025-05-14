@@ -85,6 +85,8 @@ From running the script I got three files, one file called deseq2_results.tsv co
 
 PCA-plot showing how the samples of BH cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they have different expression profiles.
 
+### Finding genes that were differently expressed
+
 To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command. It sorts the csv-file based on the third column "log2FoldChange".
 
 `(head -n 1 deseq2_results.csv && tail -n +2 deseq2_results.csv | LC_ALL=C sort -t, -k3,3n) > sorted_deseq2_results.csv`
@@ -117,11 +119,15 @@ The following table include information about the three genes that had highest p
 | EFEADKAH_00587 | 581007         | 581678       | purQ  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
 | EFEADKAH_00589 | 581934         | 582662       | purC  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
 
-It is interesting to compare these genes with the genes they found were differently expressed in the original article. The genes that were least expressed in Serum compared to BH were the following
+### Comparison with article
+
+It is interesting to compare these genes with the genes they found were differently expressed in the original article. The genes that were least expressed in Serum compared to BH were the following according to the article.
 
 <img width="1011" alt="Skärmavbild 2025-05-14 kl  18 12 58" src="https://github.com/user-attachments/assets/71035858-fa8d-4c2d-914b-5bc4437b96f2" />
 
-It's interesting to see that all three genes in the top are the same! They have used the values for FoldChange in the last column so 0.01 is equivalent to the log2FoldChange-value of log2(0.01) which is -6.64. That value is similair to the result I got where the log2FoldChange-value for Lac_1 is -6.02
+It's interesting to see that all three genes in the top are the same! They have used the values for FoldChange in the last column so 0.01 for Lac_1 is equivalent to the log2FoldChange-value of log2(0.01) which is -6.64. That value is pretty similar to the result I got where the log2FoldChange-value for Lac_1 was -6.02. For AcpA and fabD the FoldChange-values were 0.01 which corresponds to log2FoldChange-values of -5.64. That is very similar to the values I recived which were -5.70 and -5.64. 
+
+
 
 
 
