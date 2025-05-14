@@ -79,7 +79,10 @@ Rscript deseq2_analysis.R
 
 From running the script I got three files, one file called deseq2_results.tsv containing a table of genes with statistical metrics to tell me which genes that are significantly expressed between the two conditions. I also got a PCA-plot that shows how the samples cluster by condition. See the picture below.
 
-<img width="1252" alt="Skärmavbild 2025-05-14 kl  10 58 06" src="https://github.com/user-attachments/assets/eff62fbb-2d0b-4f72-ad43-1ba6ed9a6dba" />
+<img width="1269" alt="Skärmavbild 2025-05-14 kl  10 58 56" src="https://github.com/user-attachments/assets/eb66dab3-98b1-4b6c-9fa9-c7765bca67ed" />
+
+PCA-plot showing how the samples of BH cluster together and Serum cluster together.
+
 
 
 
