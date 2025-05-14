@@ -83,7 +83,7 @@ From running the script I got three files, one file called deseq2_results.tsv co
 
 <img width="1269" alt="Skärmavbild 2025-05-14 kl  10 58 56" src="https://github.com/user-attachments/assets/eb66dab3-98b1-4b6c-9fa9-c7765bca67ed" />
 
-PCA-plot showing how the samples of BH cluster together and Serum cluster together.
+PCA-plot showing how the samples of BH cluster together and Serum cluster together. since PC1 accounts for 99% of the variability it suggests that BH and Serum are easily separeted into clusters, which indicates that they are 
 
 
 
