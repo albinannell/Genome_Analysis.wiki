@@ -4,7 +4,7 @@ RNA mapping need to be done where the RNA data is mapped towards the assembled P
 
 Then read counting is performed in order to map how many reads that map to genes using the output from mapping and annotation. Finally a differential expression analysis can be performed using the output from the read counting.
 
-The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 paired end reads for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
+The RNA reads that will be used for mapping is Illumina paired-end reads, both for SH and Serum (Two different conditions). There are 3 biological replicates (paired end reads) for Serum and 3 for BH.  The reads for Serum are numbered 69, 70 and 71 and the reads for BH are numbered 72, 73 and 74. Each of these reads consists of two reads where pass 1 corresponds to the forward read and pass 2 corresponds to the reverse read for that pair.
 
 ## Reads Quality Control
 The quality of the RNA reads was assessed using FASTQC. In total 12 different FASTQC reports were created, one for each read. The picture below corresponds to read number 69 with pass 1.
@@ -133,6 +133,6 @@ The genes that were most expressed in Serum compared to BH were the following ac
 
 It can be seen that the genes I found were most differently expressed are not the same as the article found. However, the top genes were all within the pur-family for both my results and from the article. All genes within this family are involved in the biosynthesis of purines (such as adenine and guanine). 
 
-The article says that "a gene cluster in purine biosynthesis was among the most upregulated genes in E. faecium E745 upon growth in serum" which aligns with my findings. The genes I found to be most upregulated purQ,S and C are all next to each other which can be seen by their start and stop positions. This is also confirmed at fig2B in ther article were they are shown. From that picture it is also possible to see that puL   
+The article says that "a gene cluster in purine biosynthesis was among the most upregulated genes in E. faecium E745 upon growth in serum" which aligns with my findings. The genes I found to be most upregulated purQ,S and C are all next to each other which can be seen by their start and stop positions. This is also confirmed at fig2B in ther article were they are shown. From that picture it is also possible to see that purD, H, N, M and L are all found next to each other right before purQ, S and C.
 
 
