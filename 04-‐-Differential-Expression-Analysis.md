@@ -99,7 +99,23 @@ The rows where log2FoldChange had the largest positive value were:
 
 To make sure these genes show statistical significance in regards to them being differently expressed the padj values were analyzed. Since all padj-values are below 0.05 for the top 10 genes with the highest positive and negative values of log2FoldChange they are all considered significant.
 
-The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. 
+The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. The following table include information about the three genes that had highest negative log2FoldChange-values. 
+
+| ID              | Start position | End position | Name     | Function                                      |
+|----------------|----------------|--------------|----------|-----------------------------------------------|
+| FEADKAH_00193  | 179356         | 180270       | lacC_1   | Tagatose-6-phosphate kinase                   |
+| EFEADKAH_00839 | 828343         | 828567       | acpA     | Acyl carrier protein                          |
+| EFEADKAH_00838 | 827319         | 828236       | fabD     | Malonyl CoA-acyl carrier protein transacylase |
+
+The following table include information about the three genes that had highest positve log2FoldChange-values. 
+
+| ID              | Start position | End position | Name  | Function                                                             |
+|----------------|----------------|--------------|-------|----------------------------------------------------------------------|
+| EFEADKAH_00588 | 581680         | 581934       | purS  | Phosphoribosylformylglycinamidine synthase subunit PurS             |
+| EFEADKAH_00587 | 581007         | 581678       | purQ  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
+| EFEADKAH_00589 | 581934         | 582662       | purC  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
+
+It is interesting to compare these genes with the genes they found were differently expressed in the article.
 
 
 
