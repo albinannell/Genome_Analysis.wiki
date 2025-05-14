@@ -123,6 +123,7 @@ The overall shape of the histogram is similair but it can be seen that the read 
 31. If your expression results differ from those in the published article, why could it be? 
 
 32. How do the different samples and replicates cluster together? 
+As seen by the PCA plot in the wiki about Differential expression, the samples from BH and the samples from Serum are far apart from each other, suggesting differential expression. The replicates of BH cluster together and the replicates of Serum also cluster together, which is expected since they should have roughly the same expression levels of genes.
 
 33. How did you sort your differential expression results? Why? 
 
