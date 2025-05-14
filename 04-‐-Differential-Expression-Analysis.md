@@ -127,8 +127,12 @@ It is interesting to compare these genes with the genes they found were differen
 
 It's interesting to see that all three genes in the top are the same! They have used the values for FoldChange in the last column so 0.01 for Lac_1 is equivalent to the log2FoldChange-value of log2(0.01) which is -6.64. That value is pretty similar to the result I got where the log2FoldChange-value for Lac_1 was -6.02. For AcpA and fabD the FoldChange-values were 0.01 which corresponds to log2FoldChange-values of -5.64. That is very similar to the values I recived which were -5.70 and -5.64. 
 
+The genes that were most expressed in Serum compared to BH were the following according to the article.
 
+<img width="1138" alt="Skärmavbild 2025-05-14 kl  18 27 16" src="https://github.com/user-attachments/assets/bf0e3b4c-6ff2-4f32-8a3c-cb057d7e0984" />
 
+It can be seen that the genes I found were most differently expressed are not the same as the article found. However, the top genes were all within the pur-family for both my results and from the article. All genes within this family are involved in the biosynthesis of purines (such as adenine and guanine). 
 
+The article says that "a gene cluster in purine biosynthesis was among the most upregulated genes in E. faecium E745 upon growth in serum" which aligns with my findings.   
 
 
