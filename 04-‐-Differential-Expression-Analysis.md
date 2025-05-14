@@ -105,7 +105,7 @@ The geneID was then used to look up the function of the genes using the annotati
 
 | ID              | Start position | End position | Name     | Function                                      |
 |----------------|----------------|--------------|----------|-----------------------------------------------|
-| FEADKAH_00193  | 179356         | 180270       | lacC_1   | Tagatose-6-phosphate kinase                   |
+| EFEADKAH_00193  | 179356         | 180270       | lacC_1   | Tagatose-6-phosphate kinase                   |
 | EFEADKAH_00839 | 828343         | 828567       | acpA     | Acyl carrier protein                          |
 | EFEADKAH_00838 | 827319         | 828236       | fabD     | Malonyl CoA-acyl carrier protein transacylase |
 
@@ -121,7 +121,7 @@ It is interesting to compare these genes with the genes they found were differen
 
 <img width="1011" alt="Skärmavbild 2025-05-14 kl  18 12 58" src="https://github.com/user-attachments/assets/71035858-fa8d-4c2d-914b-5bc4437b96f2" />
 
-It's interesting to see that all three genes in the top are the same! They have used the values for FoldChange in the last column so 0.01 is equivalent to the log2FoldChange-value of log2(0.01) which is -6.64. That value is similair to the result I got where the log2FoldChange-value for Lac_1 is 
+It's interesting to see that all three genes in the top are the same! They have used the values for FoldChange in the last column so 0.01 is equivalent to the log2FoldChange-value of log2(0.01) which is -6.64. That value is similair to the result I got where the log2FoldChange-value for Lac_1 is -6.02
 
 
 
