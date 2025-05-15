@@ -101,7 +101,7 @@ By using the following commands the read coverage for each replicate was shown (
 
 `module load bioinfo-tools`
 
-`module load samtools``
+`module load samtools`
 
 `samtools coverage BH_ERR1797972_sorted.bam`
 
