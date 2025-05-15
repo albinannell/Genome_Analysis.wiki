@@ -15,7 +15,11 @@ Assembly Evaluation of Pacbio assembly
 
 ## ****1.2 Illumina/Nanopore Genome Assembly****
 
+As an extra analysis another genome assembly was performed using Illumina and Nanopore data instead.
+
 ### **1.2.1 Illumina reads QC using FastQC**
+
+The quality of the Illumina reads was controlled using FastQC. Since the data came from paired-end reads, all data were in two fasta-files, one for the forward reads and one containing the reverse reads. The result of the quality check of these two files were the following. 
 
 nr 1:
 
