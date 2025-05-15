@@ -97,14 +97,24 @@ For all replicates for both BH and Serum between 98.25% and 98.65% of the reads 
 
 27. What do you interpret from your read coverage differences across the genome? 
 
-samtools coverage djbcjbs.bam
+By using the following commands the read coverage for each replicate was shown (this is for replicate BH_ERR1797972). 
+
+`module load bioinfo-tools`
+
+`module load samtools``
+
+`samtools coverage BH_ERR1797972_sorted.bam`
+
+<img width="861" alt="Skärmavbild 2025-05-09 kl  11 54 08" src="https://github.com/user-attachments/assets/6eb5e79d-b57e-4b7a-9cb6-2031dd2a850c" />
+
+For BH_ERR1797973 the results were the following.
+
+<img width="850" alt="Skärmavbild 2025-05-15 kl  10 10 18" src="https://github.com/user-attachments/assets/69f38247-a07f-4068-bec6-42d16e337fbf" />
+
 
 DNA: you want jämnt coverage
 
 RMA: (my case) you will get variying coverage. Some rna will not be expressed at all and some very much
-
-<img width="861" alt="Skärmavbild 2025-05-09 kl  11 54 08" src="https://github.com/user-attachments/assets/6eb5e79d-b57e-4b7a-9cb6-2031dd2a850c" />
-
 tolka detta?
 
 28. Do you see big differences between replicates? 
