@@ -76,9 +76,15 @@ BUSCO stands for benchmarking universal single-copy orthologs and is a useful to
 
 ### Homology search 
 
-22. What available variants of Blast+ are out there and what type of query/database do they use? 
+22. What available variants of Blast+ are out there and what type of query/database do they use?
+ - Blastn: Searches in a nucleotide database using a nucleotide query sequence.
+- Blastp: Searches a protein database using a protein query
+- Blastx: Searches a protein database with a a translated nucleotide query sequence.
+- Tblastn: Searches in a translated nucleotide database with a protein query.
+- Tblastx: Searches in a translated nucleotide database with a translated nucleotide query sequence.
 
 23. How relevant is the output format that you choose? 
+The output format is very important depending on what the application is. Sometimes you want a format that directly is human readable and sometimes it needs to be in a certain format because it is required by following bioinformatic analysis. Examples of formats include pairwise format, XML Blast output format, tabular format and sequence alignment/map format (SAM).
 
 
 ### Mapping 
