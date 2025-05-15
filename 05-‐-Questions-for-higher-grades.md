@@ -171,8 +171,7 @@ Yes, in order to be able to compare different studies with each other the result
 ### Reads quality control 
 
 1. How is the quality of your data? 
-(Illumina, PacBio and Nanopore? Have only done FASTQC on Illumina)
-When doing FastQC on the Illumina data the per-base quality scores were consistently high (above Q30). GC content was 37% for both forward and reverse Illumina reads and no sequence was flagged as poor quality. Therefore the quality of the Illumina data seems to be of high quality.
+When doing FastQC on the Illumina DNA data the per-base quality scores were consistently high (above Q30). GC content was 37% for both forward and reverse Illumina reads and no sequence was flagged as poor quality. Therefore the quality of the Illumina data seems to be of high quality. The Illumina RNA data was also quality checked with FastQC. See the discussion about the quality of that data in 
 
 
 2. How important is read preprocessing for downstream analyses and why? 
@@ -223,15 +222,21 @@ This step identifies and corrects sequencing errors. It uses the frequency of k-
 ### Annotation
  
 10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
-From my annotation using Prokka I detected 3135573 bases, 9 contigs, 3118 CDS, 18 rRNA, 70 tRNA and 1 tmRNA.
+From my annotation using Prokka I detected 3135573 bases, 9 contigs, 3118 CDS (Coding DNA sequences), 18 rRNA, 70 tRNA and 1 tmRNA.
+
+The annotated genome from the article is available at NCBI. The following numbers are shown there:
+
+<img width="541" alt="Skärmavbild 2025-05-15 kl  16 02 09" src="https://github.com/user-attachments/assets/98beb274-9020-4c45-b842-5257ecab865a" />
+
+They detected 18 rRNA in total which aligns with my annotation using Prokka. They also found 3076 CDS and 71 tRNA which is similar to the number I found but not quite the same. They also found 4 ncRNAs and I found 1 tmRNA. The tmRNA is a however a form of ncRNA. 
 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
-
+1372 genes are annotated as 'hypothetical protein'. This is not unusual for prokaryotic genomes. One reason is that these sequences don't match any known proteun in the databases Prokka is using for annotation. Prokka relies on curated databsases and if a gene has no strong homology it says "hypothetical protein". Also. many of these genes may be real but we do not know yet what they do. To improve the annotation we could use more broader tools like BLAST or InterProScan. BLASTp could be used against NCBI or Swiss-prot to maybe find more matches. InterProScan could also be used to detect conserved domains (even if the full function still is unknown).
 
 ### Homology search 
 
 14. What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches? 
-
+The e-value is an estimate of how many hits with a certain score you would expect just by random chance when searching in a database of a particular size. The e-value gets higher as the size of the database increases. The bitscore on the other hand is sort of a normalized version of the e-value and is independent of the size of the database. It is the required size of the sequence database in which the current match could be found just by random chance. For the best blast matches we expect low e-values (which mean that they are significantly important) and a high bitscore which corresponds to a strong alignment quality.
 
 ### Mapping 
 
