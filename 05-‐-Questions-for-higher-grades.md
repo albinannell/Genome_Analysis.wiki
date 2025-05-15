@@ -5,27 +5,22 @@
 1. What is the structure of a FASTQ file? How is the quality of the data stored in the FASTQ files and how are paired reads identified? 
 A FASTQ file has four lines per read where the first line is the sequence identifier that starts with a “@”. The second line contains the raw nucleotide sequence (A, T, G, C). The third line starts with a “-” or “+” and contains the sequence identifier once again. The fourth line contains the quality score (Phred score) encoded using ASCII. A higher score corresponds to a higher confidence in the base call. Paired reads are identified by that a second file is given containing the reverse strands, having the same headers in the same order as the first FASTQ file.
 
-
 2. What is read preprocessing? 
 Reads preprocessing is about cleaning raw reads before assembly or mapping. There are several steps that can be done in this step and some read types require more preprocessing than others. Examples of read preprocessing steps include trimming low-quality ends, removing amplification adapters and removing contaminants from the data.
 
 3. What parameters are of interest when looking into read quality? 
 One parameter is the sequence quality per base, the phred score, where a high phred score corresponds to high probability of the base being correct. Another parameter is the GC-content per sequence.
 
-### Genome and Metagenome Assembly 
+### Genome Assembly 
 
 4. What does it mean to assemble genomic reads and what should the output be? 
 It means to reconstruct the original genome from overlapping short and/or long reads. The output should be a set of contigs/scaffolds representing the genome of the organism. Ideally you would like the output to have the same number of contigs as the number of chromosomes or plasmids that the organism has. The output should be in FASTA format.
-
 
 5. What information can you get from the plots and reports given by the assembler (if you get any)? 
 You can get the number of contigs and scaffolds, the largest contig, statistics like N50 and N90 and coverage statistics. You can also get information about the total assembly length and GC-content of the assembly.
 
 6. What intermediate steps generate informative output about the assembly? 
 When using Canu it first does read correction (a form of preprocessing step) which improves the accuracy of the raw data. The reads are then trimmed to remove adapters, low quality regions and short reads. Then the genome is assembled. All of these intermediate steps produce data about error rates, quality of reads, graph complexity among other things which are stored in log files.
-((Error correction steps?
-De brujin graphs?
-K-mers?))
 
 7. How many contigs do you expect? How many do you obtain? 
 I expect the output to have the same number of contigs as the number of chromosomes or plasmids that the organism has. I obtained 8 contigs when running Canu on PacBio data. According to the article (article 1) the organism has 1 chromosome and 6 plasmids. Canu has therefore identified one contig “two much”, but that is not unusual. This can be due to sequencing errors, repeats or low coverage. The number therefore depends on the quality of the data, the read length, the assembler and the genome complexity. 
@@ -171,7 +166,7 @@ Yes, in order to be able to compare different studies with each other the result
 ### Reads quality control 
 
 1. How is the quality of your data? 
-When doing FastQC on the Illumina DNA data the per-base quality scores were consistently high (above Q30). GC content was 37% for both forward and reverse Illumina reads and no sequence was flagged as poor quality. Therefore the quality of the Illumina data seems to be of high quality. The Illumina RNA data was also quality checked with FastQC. See the discussion about the quality of that data in 
+When doing FastQC on the Illumina DNA data the per-base quality scores were consistently high (above Q30). GC content was 37% for both forward and reverse Illumina reads and no sequence was flagged as poor quality. Therefore the quality of the Illumina data seems to be of high quality. The Illumina RNA data was also quality checked with FastQC. See the discussion about the quality of that data in sections 4.2-4.4.
 
 
 2. How important is read preprocessing for downstream analyses and why? 
@@ -183,41 +178,30 @@ Low-quality-bases at read ends (especially in Illumina) can generate failures. O
 ### Reads preprocessing 
 
 4. How many reads have been discarded after trimming? 
-After preprocessing the Ilumina data for genome assembly with Trimmomatic 99.98% of the input read pairs survived. The discarded reads were all on the reverse strand, meaning that all forward reads survived the trimming but 0.02% of the reverse reads were discarded.
+After preprocessing the Ilumina DNA reads for genome assembly with Trimmomatic 99.98% of the input read pairs survived. The discarded reads were all on the reverse strand, meaning that all forward reads survived the trimming but 0.02% of the reverse reads were discarded.
 
-RNA data?
+(For the RNA replicates it trimmed down only 0.00-0.06% of the replicates, which also is a very small part of the replicates)
 
 5. How can this affect your future analyses and results? 
-The reason for the trimming to trim such a small part of the DNA reads was because the data had already been trimmed actually. Because the trim was so small the future analyses won’t be affected very much in this case.
-
-RNA data?
+The reason for the trimming to trim such a small part of the DNA and RNA reads was because the data had already been trimmed actually. Because the trim was so small the future analyses won’t be affected very much in this case. This was true both for the Illumina DNA data as well as the Illumina RNA reads.
 
 6. How is the quality of your data after trimming? 
-The quality of the data after trimming was once again evaluated using FastQC. However, the quality report after trimming was actually worse than the report before trimming. This is likely because the data was not raw, but instead trimmed from the beginning. 
-
-RNA data?
-
+The quality of the data after trimming was once again evaluated using FastQC for the Illumina DNA data. However, the quality report after trimming was actually worse than the report before trimming. This is likely because the data was not raw, but instead trimmed from the beginning. Similarily the RNA data did not improve after trimming either, as it was already trimmed. See section 4.4 for a more in depth analysis on that.
 
 7. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why? 
-I chose the following quality thresholds for the parameters:
+When trimming both the DNA reads and the RNA replicates I chose the following quality thresholds for the parameters:
 Leading: 3
 Trailing: 3
 Slidingwindow: 4:15
 The quality threshold for leading and trailing were chosen to 3 since that means that Trimmomatic removes low-quality bases from the start, and does the same for the end. A slidingwindow of 4:15 means that it trims when a 4-base window drops below Q15.
-
-RNA data?
-
-
 
 ### Genome Assembly 
 
 8. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer? 
 K-mers are short DNA sequences of length k used in assembly graphs. Small k-mers are better for low coverage and tolerates more errors. However it increases graph complexity and leads to more false connections. A large k-mer reduces the number of false paths in the graph but may miss overlaps in low-coverage regions.
 
-
 9. Some assemblers can include a read-correction step before doing the assembly. What is this step doing? 
 This step identifies and corrects sequencing errors. It uses the frequency of k-mers and overlaps to find and fix mismatches or insertions, which increases the accuracy of the assembly.
-
 
 ### Annotation
  
