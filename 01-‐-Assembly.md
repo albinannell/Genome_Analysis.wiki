@@ -21,15 +21,9 @@ As an extra analysis another genome assembly was performed using Illumina and Na
 
 The quality of the Illumina reads was controlled using FastQC. Since the data came from paired-end reads, all data were in two fasta-files, one for the forward reads and one containing the reverse reads. The result of the quality check of these two files were the following. 
 
-The forward reads:
+<img width="272" alt="Skärmavbild 2025-05-15 kl  17 13 59" src="https://github.com/user-attachments/assets/a58d1fc9-4ead-4128-ba94-53e549a54b29" />
 
-<img width="818" alt="Skärmavbild 2025-04-12 kl  15 55 35" src="https://github.com/user-attachments/assets/a1aa53fd-e621-4e04-b3cd-21dd786a15e0" />
-
-
-The reverse reads:
-
-<img width="808" alt="Skärmavbild 2025-04-12 kl  15 54 41" src="https://github.com/user-attachments/assets/4a51ae30-5158-4bea-88cf-c5f575f77454" />
-
+For both the forward and the reverse reads they showed good scores for all categories as seen in the picture above. That is because the reads already were trimmed. However, to practice trimming it was performed anyway (see the next section). 
 
 ### **1.2.2 Illumina reads preprocessing using Trimmomatic**
 
@@ -37,11 +31,11 @@ The reads were then trimmed with Trimmomatic using the following quality thresho
 - Leading: 3
 - Trailing: 3
 - Slidingwindow: 4:15
-
+(For more information about why they were chosen, see questions for higher grades)
 
 ### **1.2.3 Illumina reads QC using FastQC**
 
-After the raw reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. The results can be seen in the pictures below. 
+After the "raw" reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. The results can be seen in the pictures below. 
 
 nr 1 - Unpaired:
 
@@ -59,7 +53,7 @@ nr 2 - paired:
 
 <img width="823" alt="Skärmavbild 2025-04-12 kl  16 51 48" src="https://github.com/user-attachments/assets/02e75244-add3-4e07-b751-c57a7758cd6a" />
 
-When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly the raw illumina reads should therefore be used as they already have been trimmed.
+When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
 
 
 ### **1.2.4 Illumina/Nanopore Genome assembly using Spades**
@@ -69,7 +63,7 @@ The "raw" Illumina reads and the Nanopore reads were together used to make a gen
 
 ### **1.2.5 Assembly Comparison**
 
-The Spades assembly was then compared to the assembly by Canu by using MUMerplot. MUMmerplot then did the following assembly evaluation comparison: 
+As a second extra analysis the Spades assembly was then compared to the assembly by Canu using MUMerplot. MUMmerplot then did the following assembly evaluation comparison: 
 
 <img width="892" alt="Skärmavbild 2025-04-16 kl  14 15 05" src="https://github.com/user-attachments/assets/242faef5-224a-423d-a0c4-6d6f68866146" />
 
