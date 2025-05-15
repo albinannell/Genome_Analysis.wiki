@@ -127,7 +127,7 @@ As described in section 4 the genes that I found to be least expresses in Serum 
 As seen by the PCA plot in the wiki about Differential expression, the samples from BH and the samples from Serum are far apart from each other, suggesting differential expression. The replicates of BH cluster together and the replicates of Serum also cluster together, which is expected since they should have roughly the same expression levels of genes.
 
 33. How did you sort your differential expression results? Why? 
-I sorted my differential expression results based on log2FoldChange since that is a measurement of how differently expressed genes were in Serum compared to in BHI. I also filtered out the results with padj-values above 0.05, since that means that these results were not statistically signifcant. 
+I sorted my differential expression results based on log2FoldChange since that is a measurement of how differently expressed genes were in Serum compared to in BHI. I also filtered out the results with padj-values above 0.05, since that means that these results were not statistically signifcant. See section 4.7.1.
 
 34. Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 
