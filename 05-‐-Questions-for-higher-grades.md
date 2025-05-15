@@ -111,14 +111,28 @@ For BH_ERR1797973 the results were the following.
 
 <img width="850" alt="Skärmavbild 2025-05-15 kl  10 10 18" src="https://github.com/user-attachments/assets/69f38247-a07f-4068-bec6-42d16e337fbf" />
 
+For BH_ERR1797974 the results were the following.
 
-DNA: you want jämnt coverage
+<img width="861" alt="Skärmavbild 2025-05-15 kl  10 13 31" src="https://github.com/user-attachments/assets/c3a83ad5-07e2-486f-bb7c-fde5c8164bc4" />
 
-RMA: (my case) you will get variying coverage. Some rna will not be expressed at all and some very much
-tolka detta?
+For Serum_ERR1797969 the results were the following.
+
+<img width="861" alt="Skärmavbild 2025-05-15 kl  10 18 39" src="https://github.com/user-attachments/assets/8b18b739-c96a-4e87-a7e6-c658c007ce11" />
+
+For Serum_ERR1797970 the results were the following.
+
+<img width="861" alt="Skärmavbild 2025-05-15 kl  10 21 44" src="https://github.com/user-attachments/assets/c3102db5-2d6d-40e6-ad14-9b82e4e6df62" />
+
+For Serum_ERR1797971 the results were the following.
+
+<img width="870" alt="Skärmavbild 2025-05-15 kl  10 24 36" src="https://github.com/user-attachments/assets/786e7266-140d-4e61-8296-ee11ea72f375" />
+
+When doing DNA mapping you want equal read coverage across the whole genome. However, when performing RNA mapping it is normal that the read coverge varies since different genes are expressed in different amount and especially in different conditions. Higher read coverage corresponds to a higher gene expression level, whilst low or no coverage in a region corresponds to that the gene is not or barely expressed under that condition.
+
+For all replicates and under both conditions the read coverage for contig 1 (the largest contig / the chromosome) was much higher than the other contigs. That means that genes in that contig are expressed in much higher levels than genes in the other contigs. When comparing the read coverage for contig 1 between Serum and BHI it is also possible to see that the read coverage is higher for BHI than for Serum. That means that the total gene expression level is higher in BHI than in Serum. That is also realistic since BHI is a richer medium where the bacteria can have more processes ongoing, while it has to save more energy and stop unnecessary processes in the Serum.
 
 28. Do you see big differences between replicates? 
-
+The read depth varies a bit between replicates as can be seen in the pictures in question 27 above. The read coverage for the largest contig is 847 for BH_ERR1797974 and 937.986 for BH_ERR1797973. However, that read coverage is still higher than the read coverage for the largest contig in all replicates of Serum.
 
 ### Read counting 
 
