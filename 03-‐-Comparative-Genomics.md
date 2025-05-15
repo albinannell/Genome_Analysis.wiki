@@ -10,21 +10,21 @@ The reference genome was downloaded from NCBI. A reference genome for the same s
 
 BLAST was used to create the comparison file that ACT would need. The following commands were run to create the comparison file "comparison_file.blast" in the uppmax system.
 
-module load bioinfo-tools
+`module load bioinfo-tools`
 
-module load blast/2.12.0+
+`module load blast/2.12.0+`
 
-makeblastdb -in reference_E745.fasta -dbtype nucl -out reference_E745_db
+`makeblastdb -in reference_E745.fasta -dbtype nucl -out reference_E745_db`
 
-blastn -query assembly.contigs.fasta -db reference_E745_db -outfmt 6 -out comparison_file.blast
+`blastn -query assembly.contigs.fasta -db reference_E745_db -outfmt 6 -out comparison_file.blast`
 
 ### 3.1.2 Running ACT
 
 The next step was to run ACT which was used by running the following commands:
 
-module load artemis/16.0.0
+`module load artemis/16.0.0`
 
-act
+`act`
 
 By using the command "act" another window containing ACT was opened. In there the files used to perform ACT were chosen (assembly.contigs.fasta, reference_E745.fasta and comparison_file.blast). When running ACT the following result could be seen:
 
