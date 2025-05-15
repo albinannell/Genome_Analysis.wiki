@@ -248,8 +248,10 @@ It may be because the reference genome is incomplete or has not been fully annot
 ### Expression analyses 
 
 17. What effect and implications does the p-value selection have on the expression results? 
+The chosen p-value threshold determines which genes that are considered significantly differentially expressed. With a less stringent p-value (a higher p-value) more genes will pass the cutoff. However, that also increases the false positives, genes that had different expression levels just by random chance and not because of the diffent condtions. A more stringent p-value (a lower p-value) decreases the number of genes that pass the cutoff which leads to a lower amount of false positives. However, this instead increases the amount of false negatives, genes that were differently expressed but not enough to pass the threshold. The optimal p-value depends on the application of the differential expression analysis and if less false positives or less false negatives is prioritized. In my differential expression analysis I chose the p-value 0.05 to be able to comapare with the article who also had a p-value of 0.05.
 
 18. What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant? 
+With differential expression analysis we test thousand of hypothesis simultaneously and 5% will end up with a significant p-value of < 0.05 just by chance. The q-value is a sort of adjusted p-value that is corrected for multiple testing to control the false positives. It controls the False Discovery Rate (FDR) with Benjamini-Hochberg correction. I should use the q-value to determine if the result is statistically significant. When running Deseq2 it gives me the "padj"-value which essentially is the q-value.
 
 19. What would you do to increase the statistical power of your expression analysis?
-
+To increase the statistical power of the expression analysis I could increase the number of replicates in order to reduce variance and increase the detection power. I should of course use as high quality RNA reads and reference genome as possible. I could also filter out genes with low counts in order to reduce noise from these weakly expressed genes.
