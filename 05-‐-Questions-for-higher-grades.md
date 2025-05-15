@@ -223,12 +223,9 @@ This step identifies and corrects sequencing errors. It uses the frequency of k-
 ### Annotation
  
 10. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
+From my annotation using Prokka I detected 3135573 bases, 9 contigs, 3118 CDS, 18 rRNA, 70 tRNA and 1 tmRNA.
 
-11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? Binning evaluation 
-
-12. What is the difference between the estimates of “contamination” and “heterogeneity”? 
-
-13. Is it useful to have a rough ID of your assembled genome? Why? 
+11. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
 
 
 ### Homology search 
