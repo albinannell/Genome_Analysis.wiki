@@ -63,12 +63,16 @@ I would guess that my assembly is worse than the public one since I only tested 
 ### Annotation 
 
 18. What is the difference between structural and functional annotation? 
+Structural annotation identifies genomic features such as genes, exons/introns, promoter etc and where on the genome they are located. Functional annotation then sets a biological meaning to regions identified by structural annotation. The functional annotation describes the biological function of the genetic element.
 
 19. What types of features are detected by the software? Would you trust the prediction of some features over others and why? 
+The annotation software that was used was Prokka. It uses different tools and is therefore able to find different types of features. These features include coding regions, t-RNA-genes, rRNA genes, signal leader peptides and non-coding RNA. Since tRNA and rRNA are highly conserved I would trust the prediction of tRNA-coding genes and rRNA-coding genes a lot. However, regions labeled "hypothetical protein" I would not at all trust as much since it only means that the region might be a protein. It is labeled that because of no known homologs or only weak matches and might not even be a protein coding region.
 
 20. Why is it more difficult to do the functional annotation in eukaryotic genomes? 
+This is because the gene structure of eukaryotes is much more complex. Eukaryotic genes are often divided into several exons with introns in between. Alternative splicing also makes it possible for one gene to produce multiple proteins which complicates annotation a lot. In contrast, bacterial genomes are usually uninterrupted open reading frames without splicing.
 
 21. How can you evaluate the quality of the obtained functional annotation? 
+BUSCO stands for benchmarking universal single-copy orthologs and is a useful tool that checks for the presence of genes that are expected in the lineage of the organism you are annotating. High BUSCO completeness indicates that the annotation captures most functional genes. You can also review the annotation statistic and see if the percentage of genes with assigned function matches the expectations for that organism. 
 
 ### Homology search 
 
