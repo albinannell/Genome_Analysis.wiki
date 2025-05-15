@@ -12,7 +12,7 @@ Assembly Evaluation of Pacbio assembly
 
 <img width="782" alt="Skärmavbild 2025-04-10 kl  11 33 33" src="https://github.com/user-attachments/assets/dc133498-2e7d-492a-9d1d-c5ca98861e2e" />
 
-Based on QUAST it looks like the genome assembly has worked well. The number of bases align well with the numbers in the article and although the ideal number of contigs are 7, 9 contigs are not that far off either. (The result becomes clearer when later comparing it to another assembly based on Illumina and Nanopore data). 
+Based on QUAST it looks like the genome assembly has worked well. The number of bases and the values of N50 and L50 align well with the numbers in the article. Although the ideal number of contigs are 7; 9 contigs are not that far off either. (The result becomes clearer when later comparing it to another assembly based on Illumina and Nanopore data). 
 
 ## ****1.2 Illumina/Nanopore Genome Assembly****
 
