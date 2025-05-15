@@ -239,8 +239,10 @@ This step identifies and corrects sequencing errors. It uses the frequency of k-
 ### Mapping 
 
 15. What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
+Low quality reads due to sequencing errors or poor base quality can lead to mismatches when mapping with a reference genome. In my case I used my own assembly of pacbio data as reference for the mapping. If there are errors in that assembly it will also lead to that mRNA reads can not map properly. Artefacts from library preparation and sequencing adapters can also interfere with mapping. I expect these factors not to differ that much between prokaryotic and eukaroytic projects. However, in eukaryotes if mRNA reads come from several reads that have been spliced it is diffult to map them back to the reference genome. For eukaryotes we therefore need a spliced alignment to use as a reference. This is generally not a problem in prokaryots.
 
 16. Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping? 
+It may be because the reference genome is incomplete or has not been fully annotated. It could also be due to sequencing errors or low quality reads. Reads with repetitive sequences or genes from certain gene families (such as rRNA) may map to multiple locations, which lead to that many aligners discard them completely. Aligners have a certain threshold for the length of the reads and if the reads are below that, they will not be aligned to any genes. The aligners have this setting to make sure that most alignments actually are true and not just by random chance, but this also results in some short reads remaining unmapped. The type of sequencing data can vary between stranded/undstranded, paired end/single end reads, if they are poly(A)-selected or if the reads come from a total RNA-seq including tRNA and non-coding RNAs etc. For example stranded libraries might improve mapping to genes.
 
 
 ### Expression analyses 
