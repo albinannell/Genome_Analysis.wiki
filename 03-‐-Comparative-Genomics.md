@@ -1,10 +1,10 @@
-## Comparative Genomics
+## 3.1 Comparative Genomics
 
 The goal with this part was to do a synteny comparison between my PacBio genome assembly and a reference genome using ACT (Artemis Comparison Tool).
 
 To run ACT it needs three files, the genome assembly, a reference genome and a comparison file containing the alignment data between the two assemblies.
 
-### Creating necessary files
+### 3.1.1 Creating necessary files
 
 The reference genome was downloaded from NCBI. A reference genome for the same species Enterococcus faecium E745 was found under the name "Genome assembly ASM175088v1". The fasta file called GCF_001750885.1_ASM175088v1_genomic.fna.gz was downloaded to a folder in my uppmax account. The file was renamed to reference_E745.fasta. 
 
@@ -18,7 +18,7 @@ makeblastdb -in reference_E745.fasta -dbtype nucl -out reference_E745_db
 
 blastn -query assembly.contigs.fasta -db reference_E745_db -outfmt 6 -out comparison_file.blast
 
-### Running ACT
+### 3.1.2 Running ACT
 
 The next step was to run ACT which was used by running the following commands:
 
