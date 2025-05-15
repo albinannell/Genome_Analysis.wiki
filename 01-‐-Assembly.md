@@ -21,12 +21,12 @@ As an extra analysis another genome assembly was performed using Illumina and Na
 
 The quality of the Illumina reads was controlled using FastQC. Since the data came from paired-end reads, all data were in two fasta-files, one for the forward reads and one containing the reverse reads. The result of the quality check of these two files were the following. 
 
-nr 1:
+The forward reads:
 
 <img width="818" alt="Skärmavbild 2025-04-12 kl  15 55 35" src="https://github.com/user-attachments/assets/a1aa53fd-e621-4e04-b3cd-21dd786a15e0" />
 
 
-nr 2:
+The reverse reads:
 
 <img width="808" alt="Skärmavbild 2025-04-12 kl  15 54 41" src="https://github.com/user-attachments/assets/4a51ae30-5158-4bea-88cf-c5f575f77454" />
 
