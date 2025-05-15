@@ -121,7 +121,7 @@ The overall shape of the histogram is similair but it can be seen that the read 
 ### Expression analyses 
 
 31. If your expression results differ from those in the published article, why could it be? 
-As described in section 4 the genes that I found to be least expresses in Serum compared to in BHI were lacC_1, acpA and fabD which aligns with the results from the article. However, for the genest that were most expressed in Serum compared to in BHI I found other genes at the top according to the article. In both cases the genes were within the pur-family and from the same gene-cluster. They all are part of the purine-biosynthesis. It is therefore not surprising that many of these genes are expressed together. The reason I found other pur-genes at the top compared to the article is likely due to that different methods/models and parameters have been used when performing the assembly, annotation, RNA mapping, read counting and differential expression analysis. Different methods, thresholds or parameters in for example the read mapping could result in different results
+As described in section 4 the genes that I found to be least expresses in Serum compared to in BHI were lacC_1, acpA and fabD which aligns with the results from the article. However, for the genest that were most expressed in Serum compared to in BHI I found other genes at the top according to the article. In both cases the genes were within the pur-family and from the same gene-cluster. They all are part of the purine-biosynthesis (See section 4.7.1). It is therefore not surprising that many of these genes are expressed together. The reason I found other pur-genes at the top compared to the article is likely due to that different methods/models and parameters have been used when performing the assembly, annotation, RNA mapping, read counting and differential expression analysis. Different methods, thresholds or parameters in for example the read mapping could result in different results
 
 32. How do the different samples and replicates cluster together? 
 As seen by the PCA plot in the wiki about Differential expression, the samples from BH and the samples from Serum are far apart from each other, suggesting differential expression. The replicates of BH cluster together and the replicates of Serum also cluster together, which is expected since they should have roughly the same expression levels of genes.
@@ -130,7 +130,7 @@ As seen by the PCA plot in the wiki about Differential expression, the samples f
 I sorted my differential expression results based on log2FoldChange since that is a measurement of how differently expressed genes were in Serum compared to in BHI. I also filtered out the results with padj-values above 0.05, since that means that these results were not statistically signifcant. See section 4.7.1.
 
 34. Do you need a normalization step? What would you normalize against? Does DESeq do it? 
-
+Yes, in order to be able to compare different studies with each other the results of the differential expression analysis has to be normalized. This is due to that different studies could use different library sizes and have variying sequencing depths among other things. If I were to normalize the results manually a good idea would be to normalize it against the library size. However, deseq2 has a built in normalization step which account for specific size-factors like library size and composition of the sample. The results of log2FoldChange and padj are normalized.
 
 ## Questions to get a 5: 
 
