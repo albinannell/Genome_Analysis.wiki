@@ -133,7 +133,7 @@ The read depth varies a bit between replicates as can be seen in the pictures in
 
 30. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
-For all replicates for both BH and Serum I created a histogram showing the read counts per gene. The replicates of BH and Serum had very similair read count histograms respectively but BH and Serum differed a bit. This is the read count histogram for Serum_ERR1797969:
+For all replicates for both BHI and Serum I created a histogram showing the read counts per gene. The replicates within BHI and Serum had very similar read count histograms respectively but the read counts between BHI and Serum differed a bit. This is the read count histogram for Serum_ERR1797969:
 
 <img width="805" alt="Skärmavbild 2025-05-14 kl  11 38 14" src="https://github.com/user-attachments/assets/8f0f3458-6782-4bb1-bc98-40bb900d631b" />
 
