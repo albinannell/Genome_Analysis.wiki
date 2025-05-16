@@ -73,7 +73,7 @@ BUSCO stands for benchmarking universal single-copy orthologs and is a useful to
 
 22. What available variants of Blast+ are out there and what type of query/database do they use?
  - Blastn: Searches in a nucleotide database using a nucleotide query sequence.
-- Blastp: Searches a protein database using a protein query
+- Blastp: Searches a protein database using a protein query.
 - Blastx: Searches a protein database with a a translated nucleotide query sequence.
 - Tblastn: Searches in a translated nucleotide database with a protein query.
 - Tblastx: Searches in a translated nucleotide database with a translated nucleotide query sequence.
@@ -127,7 +127,7 @@ When doing DNA mapping you want equal read coverage across the whole genome. How
 For all replicates and under both conditions the read coverage for contig 1 (the largest contig / the chromosome) was much higher than the other contigs. That means that genes in that contig are expressed in much higher levels than genes in the other contigs. When comparing the read coverage for contig 1 between Serum and BHI it is also possible to see that the read coverage is higher for BHI than for Serum. That means that the total gene expression level is higher in BHI than in Serum. That is also realistic since BHI is a richer medium where the bacteria can have more processes ongoing, while it has to save more energy and stop unnecessary processes in the Serum.
 
 28. Do you see big differences between replicates? 
-The read depth varies a bit between replicates as can be seen in the pictures in question 27 above. The read coverage for the largest contig is 847 for BH_ERR1797974 and 937.986 for BH_ERR1797973. However, that read coverage is still higher than the read coverage for the largest contig in all replicates of Serum.
+The read depth varies a bit between replicates as can be seen in the pictures in question 27 above. The read coverage for the largest contig is 847 for BH_ERR1797974 and 937 for BH_ERR1797973. However, that read coverage is still higher than the read coverage for the largest contig in all replicates of Serum.
 
 ### Read counting 
 
