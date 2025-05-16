@@ -5,7 +5,7 @@ The PacBio reads were assembled using Canu. I set the genome size to 3m since th
 
 ### **1.1.1 Assembly Evaluation**
 
-The assemblies were then evaluated using QUAST. The results from QUAST are seen below
+The assembly was then evaluated using QUAST. The results from QUAST are seen below
 
 Assembly Evaluation of Pacbio assembly 
 <img width="387" alt="Skärmavbild 2025-04-10 kl  11 32 22" src="https://github.com/user-attachments/assets/7027a86f-b808-44bc-8105-53c909c234d2" />
