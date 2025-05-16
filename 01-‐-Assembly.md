@@ -1,6 +1,6 @@
 ## ****1.1 PacBio Genome Assembly****
 
-The PacBio reads were assembled using Canu. The script for Canu was written in a file and sent to Uppmax as a batch file. If nothing else is mentioned all following bioinformatic analyses are implemented this way.
+The PacBio reads were assembled using Canu. I set the genome size to 3m since the genome had approximatey 3 million bases according to the article. The script for Canu was written in a file and sent to Uppmax as a batch file. If nothing else is mentioned all following bioinformatic analyses are implemented this way.
 
 
 ### **1.1.1 Assembly Evaluation**
