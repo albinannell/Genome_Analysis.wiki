@@ -24,42 +24,44 @@ The quality of the Illumina reads was controlled using FastQC. Since the data ca
 
 <img width="272" alt="Skärmavbild 2025-05-15 kl  17 13 59" src="https://github.com/user-attachments/assets/a58d1fc9-4ead-4128-ba94-53e549a54b29" />
 
+<img width="685" alt="Skärmavbild 2025-05-16 kl  18 03 57" src="https://github.com/user-attachments/assets/bcdb0341-5c94-43a3-a32e-b898454570bc" />
+
 For both the forward and the reverse reads they showed good scores for all categories as seen in the picture above. That is because the reads already were trimmed. However, to practice trimming it was performed anyway (see the next section). 
 
 ### **1.2.2 Illumina reads preprocessing using Trimmomatic**
 
 The reads were then trimmed with Trimmomatic using the following quality thresholds for the parameters:
-- Leading: 3
-- Trailing: 3
-- Slidingwindow: 4:15
-(For more information about why they were chosen, see questions for higher grades)
+- Leading: 3 (Removes bases from the beginning if their qualoity score is below 3)
+- Trailing: 3 (Removes bases from the end if their qualoity score is below 3)
+- Slidingwindow: 4:15 (Applies a moving window of 4 bases and starts trimming when the average quality in the window is less than 15)
+I used these settings in order to clean obvious low-quality segments and still retain good data. 
 
 ### **1.2.3 Illumina reads QC using FastQC**
 
 After the "raw" reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. The results can be seen in the pictures below. 
 
-nr 1 - Unpaired:
+The forward read:
 
-![image](https://github.com/user-attachments/assets/cb2d8447-1ae2-42c7-b164-f06acc40f6cd)
+<img width="272" alt="Skärmavbild 2025-05-16 kl  18 04 35" src="https://github.com/user-attachments/assets/45e57593-80ff-468e-ba5d-0afea03d6ae6" />
 
-nr 1 - paired: 
+<img width="594" alt="Skärmavbild 2025-05-16 kl  18 04 45" src="https://github.com/user-attachments/assets/6d366593-b62d-41eb-bca6-ef0617c747dd" />
 
-<img width="815" alt="Skärmavbild 2025-04-12 kl  16 50 53" src="https://github.com/user-attachments/assets/ebffeaf7-1004-4d97-b86e-25c3b1645168" />
+The reverse read: 
 
-nr 2 - unpaired:
+<img width="280" alt="Skärmavbild 2025-05-16 kl  18 05 20" src="https://github.com/user-attachments/assets/c8e19366-870b-49ad-8bdc-f4fe8292c7da" />
 
-<img width="821" alt="Skärmavbild 2025-04-12 kl  16 51 28" src="https://github.com/user-attachments/assets/b09d41ca-cea8-477c-bd53-52b9def01cd9" />
+<img width="579" alt="Skärmavbild 2025-05-16 kl  18 05 38" src="https://github.com/user-attachments/assets/bf07a3a6-f39d-41e0-9af9-30f0e4066adb" />
 
-nr 2 - paired:
+It is obvious from the FastQC report summary that these trimmed reads have some issues since a few categories have orange warnings and a few have red fails. However, the main issue is that when comparing the toal number of sequences it has gone from 1666667 before trimming down to only 320 for the forward reads after trimming which clearly is way to few bases to do a genome assembly with. 
 
-<img width="823" alt="Skärmavbild 2025-04-12 kl  16 51 48" src="https://github.com/user-attachments/assets/02e75244-add3-4e07-b751-c57a7758cd6a" />
+For the reverse reads they are even worse after trimming since there actually are no sequences left at all, making them impossible to do anything with
 
-When comparing the FastQC results of the trimmed illumina files they appear much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
+To conlcude, when comparing the FastQC results of the trimmed illumina reads they are much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
 
 
 ### **1.2.4 Illumina/Nanopore Genome assembly using Spades**
 
-The "raw" Illumina reads and the Nanopore reads were together used to make a genome assembly using Spades.
+The "raw" paired-end (forward and reverse) Illumina reads and the Nanopore reads were together used to make a genome assembly using Spades. By using both short read Illumina reads and long Nanopore reads the pros of both technologies can be used. The short reads with high accuracy can therefore be combined with the long reads that are more error prone. I set the k-mer size to 55 which is a moderate value which I thought would be useful for this dataset with reasonably high coverage and read lengths of 90 bases.
 
 
 ### **1.2.5 Assembly Comparison**
@@ -68,7 +70,7 @@ As a second extra analysis the Spades assembly was then compared to the assembly
 
 <img width="892" alt="Skärmavbild 2025-04-16 kl  14 15 05" src="https://github.com/user-attachments/assets/242faef5-224a-423d-a0c4-6d6f68866146" />
 
-The x-axis of the plot represents the Canu assembly using Pacbio data and the y-axis represents the Spades assembly using Illumina and Nanopore data. Each point on the graph represents a match between the two assembled sequences. Since the plot shows a high collinearity between the sequences it means that both assembly methods have produced very similair assemblies.
+The x-axis of the plot represents the Canu assembly using Pacbio data and the y-axis represents the Spades assembly using Illumina and Nanopore data. Each point on the graph represents a match between the two assembled sequences. Since the plot shows a high collinearity between the sequences it means that both assembly methods have produced very similar assemblies.
 
 
 ### **1.2.6 Assembly Evaluation**
