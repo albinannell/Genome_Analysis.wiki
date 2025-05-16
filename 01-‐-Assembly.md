@@ -56,7 +56,7 @@ It is obvious from the FastQC report summary that these trimmed reads have some 
 
 For the reverse reads they are even worse after trimming since there actually are no sequences left at all, making them impossible to do anything with
 
-To conlcude, when comparing the FastQC results of the trimmed illumina reads they are much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
+To conclude, when comparing the FastQC results of the trimmed illumina reads they are much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
 
 
 ### **1.2.4 Illumina/Nanopore Genome assembly using Spades**
