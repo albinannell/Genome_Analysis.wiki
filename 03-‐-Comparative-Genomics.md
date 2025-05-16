@@ -26,7 +26,7 @@ The next step was to run ACT. I therefore ran the following commands:
 
 `act`
 
-By using the command "act" another window containing ACT was opened. In there the files used to perform ACT were chosen (assembly.contigs.fasta, reference_E745.fasta and comparison_file.blast). When running ACT the following result could be seen:
+By using the command "act" another window containing ACT opened. In there the files used to perform ACT were chosen (assembly.contigs.fasta, reference_E745.fasta and comparison_file.blast). When running ACT the following result could be seen:
 
 ![Screenshot_20250425_131820](https://github.com/user-attachments/assets/8759ecb8-fe9b-4245-9af8-52b012cf102d)
 
