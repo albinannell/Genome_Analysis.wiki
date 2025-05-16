@@ -33,8 +33,8 @@ For both the forward and the reverse reads they showed good scores for all categ
 ### **1.2.2 Illumina reads preprocessing using Trimmomatic**
 
 The reads were then trimmed with Trimmomatic using the following quality thresholds for the parameters:
-- Leading: 3 (Removes bases from the beginning if their qualoity score is below 3)
-- Trailing: 3 (Removes bases from the end if their qualoity score is below 3)
+- Leading: 3 (Removes bases from the beginning if their quality score is below 3)
+- Trailing: 3 (Removes bases from the end if their quality score is below 3)
 - Slidingwindow: 4:15 (Applies a moving window of 4 bases and starts trimming when the average quality in the window is less than 15)
 I used these settings in order to clean obvious low-quality segments and still retain good data. 
 
@@ -54,9 +54,9 @@ The reverse read:
 
 <img width="579" alt="Skärmavbild 2025-05-16 kl  18 05 38" src="https://github.com/user-attachments/assets/bf07a3a6-f39d-41e0-9af9-30f0e4066adb" />
 
-It is obvious from the FastQC report summary that these trimmed reads have some issues since a few categories have orange warnings and a few have red fails. However, the main issue is that when comparing the toal number of sequences it has gone from 1666667 before trimming down to only 320 for the forward reads after trimming which clearly is way to few bases to do a genome assembly with. 
+It is obvious from the FastQC report summary that these trimmed reads have some issues since a few categories have orange warnings and a few have red fails. However, the main issue is that when comparing the total number of sequences it has gone from 1666667 before trimming down to only 320 for the forward reads after trimming which clearly is way to few bases to do a genome assembly with. 
 
-For the reverse reads they are even worse after trimming since there actually are no sequences left at all, making them impossible to do anything with
+Th reverse reads are even worse after trimming since there actually are no sequences left at all, making them impossible to use for assembly.
 
 To conclude, when comparing the FastQC results of the trimmed illumina reads they are much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
 
@@ -87,9 +87,9 @@ By comparing these results to the result from using QUAST on the Canu assembly a
 
 The Canu assembly has less contigs than the SPAdes assembly (9 vs 43 contigs). The largest contig with the Canu assembly is also larger than the largest contig with the Spades assembly. The L50 is only 1 for the Canu assembly and 3 for the SPAdes assembly. All this implies that the Canu assembly is better than the Spades assembly.
 
-Other metrics are similar for the two assemblies. There are no ambiguous bases in any of the assemblies (N's per 100kbp = 0 for both assemblies) Regarding the genome size they are very similair, which suggests that they captured the genome similarity in total.
+Other metrics are similar for the two assemblies. There are no ambiguous bases in any of the assemblies (N's per 100kbp = 0 for both assemblies) Regarding the genome size they are also very similar.
 
-Judging from these results the assembly by Canu and PacBio is better and should therefore be used in the following annotation steps
+Judging from these results the assembly by Canu and PacBio is better and should therefore be used in the following annotation steps.
 
 
 
