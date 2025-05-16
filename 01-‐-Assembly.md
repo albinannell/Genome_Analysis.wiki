@@ -26,6 +26,8 @@ The quality of the Illumina reads was controlled using FastQC. Since the data ca
 
 <img width="685" alt="Skärmavbild 2025-05-16 kl  18 03 57" src="https://github.com/user-attachments/assets/bcdb0341-5c94-43a3-a32e-b898454570bc" />
 
+<img width="714" alt="Skärmavbild 2025-05-16 kl  18 39 39" src="https://github.com/user-attachments/assets/03dc26b6-8682-478f-bd01-67eec5a9c231" />
+
 For both the forward and the reverse reads they showed good scores for all categories as seen in the picture above. That is because the reads already were trimmed. However, to practice trimming it was performed anyway (see the next section). 
 
 ### **1.2.2 Illumina reads preprocessing using Trimmomatic**
