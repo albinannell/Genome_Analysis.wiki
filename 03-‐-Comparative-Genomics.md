@@ -20,7 +20,7 @@ BLAST was used to create the comparison file that ACT would need. The following 
 
 ### 3.1.2 Running ACT
 
-The next step was to run ACT which was used by running the following commands:
+The next step was to run ACT. I therefore ran the following commands:
 
 `module load artemis/16.0.0`
 
