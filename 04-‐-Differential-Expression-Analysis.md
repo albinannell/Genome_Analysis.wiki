@@ -85,15 +85,19 @@ From running the script I got three files, one file called deseq2_results.csv co
 
 The PCA-plot shows how the samples from BHI cluster together and samples from Serum cluster together. Since PC1 accounts for 99% of the variability it suggests that BHI and Serum are easily separated into clusters, which indicates that they have highly different expression profiles.
 
-### 4.7.1 Finding genes that were differently expressed
-To analyze how many genes that were differently expressed I filtered out the genes from the csv-table where the padj-value was above 0.001. This enables me to compare the result with the article who used the threshold 0.001 for padj in the differential expression analysis. 
+### 4.7.1 Finding the number of genes that were differently expressed
 
-
-To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command. It sorts the csv-file based on the third column "log2FoldChange".
+The csv-file contained 2922 genes. To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command. It sorts the csv-file based on the third column "log2FoldChange".
 
 `(head -n 1 deseq2_results.csv && tail -n +2 deseq2_results.csv | LC_ALL=C sort -t, -k3,3n) > sorted_deseq2_results.csv`
 
-Thde log2FoldChange represents the fold change in gene expression between the two conditions Serum and BHI on a log2 scale. Positive values of log2FoldChange indicates that the gene is more expressed in the Serum condition compared to the BHI condition. Negative values values means that the gene is less expressed in the Serum condition compared to in the BHI condition.
+I used the same metrics for differential expression as the article, meaning that I then filtered out all genes with a Log2FoldChange between -1 and 1 (which is equal to a FoldChange between 0.5 and 2). The number of genes then went down to 1292. 
+
+To make sure that the results were statistically significant I also (like the article) filtered out the genes where the padj-value was above 0.001. The final table that contained statistically significantly differently expressed genes contained exactly 1200 genes. 
+
+### 4.7.2 Finding specific genes that were most differently expressed
+
+The log2FoldChange represents the fold change in gene expression between the two conditions Serum and BHI on a log2 scale. Positive values of log2FoldChange indicates that the gene is more expressed in the Serum condition compared to the BHI condition. Negative values values means that the gene is less expressed in the Serum condition compared to in the BHI condition.
 
 The rows where log2FoldChange had the largest negative value were:
 
@@ -102,8 +106,6 @@ The rows where log2FoldChange had the largest negative value were:
 The rows where log2FoldChange had the largest positive value were:
 
 <img width="941" alt="Skärmavbild 2025-05-14 kl  15 30 45" src="https://github.com/user-attachments/assets/448299db-7bf0-4964-b991-a1c65b25b5b0" />
-
-To make sure these genes show statistical significance in regards to them being differently expressed the padj values were analyzed. Since all padj-values are below 0.001 for the top 10 genes with the highest positive and negative values of log2FoldChange they are all considered significant.
 
 The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. The following table include information about the three genes that had highest negative log2FoldChange-values. It means that these are the genes that were least expressed in Serum compared to in BHI.
 
@@ -121,9 +123,11 @@ The following table include information about the three genes that had highest p
 | EFEADKAH_00587 | 581007         | 581678       | purQ  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
 | EFEADKAH_00589 | 581934         | 582662       | purC  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
 
-### 4.7.2 Comparison with article
+### 4.7.3 Comparison with article
 
-It is interesting to compare these genes with the genes they found were differently expressed in the original article. The genes that were least expressed in Serum compared to BH were the following according to the article.
+The original article states that 860 genes were found to be significantly differentially expressed. My differential expression analysis showed 1200 significantly differentially expressed genes which is more than the article. However, since we probably used different settings through many of the analyses it is not strange that the numbers differ.
+
+It is also interesting to compare the specific genes I found with the genes they found were differently expressed in the article. The genes that were least expressed in Serum compared to BH were the following according to the article.
 
 <img width="1011" alt="Skärmavbild 2025-05-14 kl  18 12 58" src="https://github.com/user-attachments/assets/71035858-fa8d-4c2d-914b-5bc4437b96f2" />
 
@@ -140,7 +144,7 @@ The article says that "a gene cluster in purine biosynthesis was among the most 
 According to the article, other studies have shown that purine biosynthesis is important for growth in Serum for 
 E. coli and S pyogenes, making it not surprising that it seems to be of importance for E. faecium as well. The article also mentions that in many types of bacteria nucleotide biosynthesis contributes importantly to the virulence. The ability to de novo synthesize nucleotides appear to be essential for a pathogen spreading through the blood. My results, along with the results from the article, indicates that de novo synthesis of nucleotides is important for E. faecium growth in blood as well. As the article concludes, the proteins encoded by these genes can serve as target in the development of novel anti-infective medicines to treat bloodstream-infections by E. faecium. 
 
-### 4.7.3 Biological discussion
+### 4.7.4 Biological discussion
 
 Bacteria that grow rapidly require a constant supply of nucleotides, (purines and pyrimidines for DNA replication, RNA transcription and for getting energy (ATP, GTP)). In a rich medium like BHI, which likely contains dead cells and microbial lysis (which contains extracellular nucleotides), there is no need to synthesize nucleotides de novo. However, the bloodstream is poor in free nucleotides which results in that E. faecium has to synthesize these nucleotides de novo in order to survive and replicate.
 
