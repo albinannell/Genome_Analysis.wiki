@@ -86,6 +86,8 @@ From running the script I got three files, one file called deseq2_results.csv co
 The PCA-plot shows how the samples from BHI cluster together and samples from Serum cluster together. Since PC1 accounts for 99% of the variability it suggests that BHI and Serum are easily separated into clusters, which indicates that they have highly different expression profiles.
 
 ### 4.7.1 Finding genes that were differently expressed
+To analyze how many genes that were differently expressed I filtered out the genes from the csv-table where the padj-value was above 0.001. This enables me to compare the result with the article who used the threshold 0.001 for padj in the differential expression analysis. 
+
 
 To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command. It sorts the csv-file based on the third column "log2FoldChange".
 
@@ -101,7 +103,7 @@ The rows where log2FoldChange had the largest positive value were:
 
 <img width="941" alt="Skärmavbild 2025-05-14 kl  15 30 45" src="https://github.com/user-attachments/assets/448299db-7bf0-4964-b991-a1c65b25b5b0" />
 
-To make sure these genes show statistical significance in regards to them being differently expressed the padj values were analyzed. Since all padj-values are below 0.05 for the top 10 genes with the highest positive and negative values of log2FoldChange they are all considered significant.
+To make sure these genes show statistical significance in regards to them being differently expressed the padj values were analyzed. Since all padj-values are below 0.001 for the top 10 genes with the highest positive and negative values of log2FoldChange they are all considered significant.
 
 The geneID was then used to look up the function of the genes using the annotation previously performed using Prokka. The following table include information about the three genes that had highest negative log2FoldChange-values. It means that these are the genes that were least expressed in Serum compared to in BHI.
 
