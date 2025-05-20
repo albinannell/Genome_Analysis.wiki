@@ -1,1 +1,1 @@
-Welcome to the Genome_Analysis wiki!
+Welcome to Albin Annell's wiki for the course Genome Analysis!
