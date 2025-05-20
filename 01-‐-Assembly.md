@@ -40,25 +40,43 @@ I used these settings in order to clean obvious low-quality segments and still r
 
 ### **1.2.3 Illumina reads QC using FastQC**
 
-After the "raw" reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. The results can be seen in the pictures below. 
+After the "raw" reads had been preprocessed by Trimmomatic they were once again quality controlled using FastQC. FastQC produced quality controls both both paired and unpaired reads. The results can be seen in the pictures below. 
 
-The forward read:
+The forward un-paired read:
 
 <img width="272" alt="Skärmavbild 2025-05-16 kl  18 04 35" src="https://github.com/user-attachments/assets/45e57593-80ff-468e-ba5d-0afea03d6ae6" />
 
 <img width="594" alt="Skärmavbild 2025-05-16 kl  18 04 45" src="https://github.com/user-attachments/assets/6d366593-b62d-41eb-bca6-ef0617c747dd" />
 
-The reverse read: 
+The reverse un-paired read: 
 
 <img width="280" alt="Skärmavbild 2025-05-16 kl  18 05 20" src="https://github.com/user-attachments/assets/c8e19366-870b-49ad-8bdc-f4fe8292c7da" />
 
 <img width="579" alt="Skärmavbild 2025-05-16 kl  18 05 38" src="https://github.com/user-attachments/assets/bf07a3a6-f39d-41e0-9af9-30f0e4066adb" />
 
-It is obvious from the FastQC report summary that these trimmed reads have some issues since a few categories have orange warnings and a few have red fails. However, the main issue is that when comparing the total number of sequences it has gone from 1666667 before trimming down to only 320 for the forward reads after trimming which clearly is way to few bases to do a genome assembly with. 
+It is obvious from the FastQC report summary that these trimmed reads have some issues since a few categories have orange warnings and a few have red fails. However, the main issue is that when comparing the total number of sequences it has gone from 1666667 before trimming down to only 320 for the forward reads after trimming which clearly is way to few bases to do a genome assembly with. This is because for example the quality control for the unpaired forward reads only show the reads on the forward strand that is still there after trimming, but whose complimentary reads on the reverse reads has been trimmed off. This is true for 320 sequences on the forward strand. 
 
-Th reverse reads are even worse after trimming since there actually are no sequences left at all, making them impossible to use for assembly.
+It is more relevant to look at the forward and reverse paired FastQC-results. They look like the following:
 
-To conclude, when comparing the FastQC results of the trimmed illumina reads they are much worse compared to before they were trimmed. In fact, the "raw" illumina files before trimming with Trimmomatic had both very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
+Forward paired reads:
+
+<img width="283" alt="Skärmavbild 2025-05-20 kl  13 45 44" src="https://github.com/user-attachments/assets/e5fed5fb-f450-426b-be7e-2703dc0a40e8" />
+
+<img width="585" alt="Skärmavbild 2025-05-20 kl  13 45 53" src="https://github.com/user-attachments/assets/2654afff-e90c-491f-ae82-1533c5db6d4e" />
+
+Reverse paired reads:
+
+<img width="283" alt="Skärmavbild 2025-05-20 kl  13 46 36" src="https://github.com/user-attachments/assets/7688685e-b0f2-4ef2-aa4b-15411c1ae691" />
+
+<img width="556" alt="Skärmavbild 2025-05-20 kl  13 46 53" src="https://github.com/user-attachments/assets/15180cbe-841b-4df4-bf8f-caef3670e252" />
+
+As can be seen above the paired reads passes all criteria except the sequence length distribution. It looks like the following for the forward reads (and similar for the reverse reads).
+
+<img width="861" alt="Skärmavbild 2025-05-20 kl  13 49 46" src="https://github.com/user-attachments/assets/024f72f9-17a2-4aa9-bae6-61cccd2b16cc" />
+
+It can be seen that although most sequences are still 90 bases long some has been trimmed and are now shorter. Since almost all reads have remained untrimmed that is a sign that the sequences already were trimmed and that trimming therefore was unnecessary.
+
+In fact, the "raw" illumina files before trimming with Trimmomatic had already very good FastQC reports which implies that they already had been trimmed. Within the file name of the "raw" illumina files it says "clean" which confirms this hypothesis. When later moving on to the assembly, the "raw" illumina reads should therefore be used as they already have been trimmed.
 
 
 ### **1.2.4 Illumina/Nanopore Genome assembly using Spades**
