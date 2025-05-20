@@ -9,9 +9,9 @@ The Gram-positive bacterium E. faecium is a frequent cause of bloodstream infect
 ### 1.2 Goals
 - Assemble the genome of E. faecium
 - Evaluate the genome assembly
-- Annotate the genome: Annotate the genome by combining the assembled genome and the mapped RNA seq-data.
+- Annotate the genome
 - Synteny comparison with a closely related genome
-- RNA-Seq reads alignment against the assembled genome.
+- RNA-Seq reads alignment against the assembled genome
 - Reads preprocessing: trimming + quality check (before and after)
 - Differential expression analysis between rich medium and heat-inactivated serum
 conditions.
