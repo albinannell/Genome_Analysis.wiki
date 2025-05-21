@@ -10,7 +10,7 @@ contigs: 9
 
 bases: 3135573
 
-CDS: 3118
+CDS (Coding DNA sequences): 3118
 
 rRNA: 18
 
