@@ -5,11 +5,17 @@ After having completed genome assembly, the next step was to annotate the genome
 ## 2.2 Annotation results
 
 The annotation was done using Prokka. The results were the following: 
+
 contigs: 9
+
 bases: 3135573
+
 CDS: 3118
+
 rRNA: 18
+
 tRNA: 70
+
 tmRNA: 1
 
 The number of detected elements are compared with the article in the questions for grade 5.
