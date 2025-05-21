@@ -150,5 +150,10 @@ Bacteria that grow rapidly require a constant supply of nucleotides, (purines an
 
 On the other hand lacC_1, acpA and fabD were highly downregulated in Serum compared to in the rich medium BHI. In medium rich of nutrients (like BHI) many metabolic pathways are upregulated to maximize bacterial growth. In human serum, which is not very nutritious, bacteria often downregulate non-essential and energy-expensive biosynthetic pathways to save resources. AcpA and fabD are part of the fatty acid biosynthesis which is not that necessary in Serum as it contains host-derived fatty acids. Synthesizing fatty acids is also energetically expensive, so downregulating it reduces the demand for energy. LacC is involved in the catabolsim of certain sugars that often are present in the gut, but not at all as much in the blood. Therefore it is useless to transcribe the LacC-gene in Serum, which explains the downregulation of that gene. 
 
-To conclude the bacteria upregulates genes necessary for the growth in Serum (genes involved in nucleotide synthesis) and downregulates unnecessary genes to save energy.
+## 4.8 Conclusion 
+
+To conclude the bacteria downregulates genes that are non-essential for growth and survival in order to save energy that can be used for more important processes. Instead the bacteria upregulated genes that are used in the biosynthesis of purines since that is essential for the bacteria to grow and replicate in that condition. 
+
+Therefore the proteins within the purine biosynthesis can serve as targets in the development of new medicines to treat bloodstream-infections by E. faecium.
+
 
