@@ -85,7 +85,7 @@ From running the script I got three files, one file called deseq2_results.csv co
 
 The PCA-plot shows how the samples from BHI cluster together and samples from Serum cluster together. Since PC1 accounts for 99% of the variability it suggests that BHI and Serum are easily separated into clusters, which indicates that they have highly different expression profiles.
 
-### 4.7.1 Finding the number of genes that were differently expressed
+### 4.7.1 Finding the number of genes that were differentially expressed
 
 The csv-file contained 2922 genes. To analyze further which genes that are the most differently expressed I sorted the csv file by running the following command. It sorts the csv-file based on the third column "log2FoldChange".
 
@@ -99,11 +99,11 @@ To make sure that the results were statistically significant I also (like the ar
 
 The log2FoldChange represents the fold change in gene expression between the two conditions Serum and BHI on a log2 scale. Positive values of log2FoldChange indicates that the gene is more expressed in the Serum condition compared to the BHI condition. Negative values values means that the gene is less expressed in the Serum condition compared to in the BHI condition.
 
-The rows where log2FoldChange had the largest negative value were:
+The genes that were most underexpressed in Serum corresponds to the genes where log2FoldChange had the largest negative value:
 
 <img width="946" alt="Skärmavbild 2025-05-14 kl  15 29 48" src="https://github.com/user-attachments/assets/2fe47c0b-cab4-423a-99b0-183222a03784" />
 
-The rows where log2FoldChange had the largest positive value were:
+The rows that were most overexpressed in Serum corresponds to the genes where log2FoldChange had the largest positive value:
 
 <img width="941" alt="Skärmavbild 2025-05-14 kl  15 30 45" src="https://github.com/user-attachments/assets/448299db-7bf0-4964-b991-a1c65b25b5b0" />
 
