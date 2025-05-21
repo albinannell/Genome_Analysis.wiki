@@ -105,6 +105,8 @@ By comparing these results to the result from using QUAST on the Canu assembly a
 
 The Canu assembly has less contigs than the SPAdes assembly (9 vs 43 contigs). The largest contig with the Canu assembly is also larger than the largest contig with the Spades assembly. The L50 is only 1 for the Canu assembly and 3 for the SPAdes assembly. All this implies that the Canu assembly is better than the Spades assembly.
 
+According to the article the chromosome was 2 765 010 basepairs long which is much more similar to the assembly using Canu where the largest contig was 2 763 567 basepairs long, compared to the assembly using Spades where the largest contig was 840 748 basepairs long. The bacteria has 1 chromosome and 6 plasmids so the ideal number of contigs should be 7. The assembly using Canu was therefore much closer in that aspect as well (9 vs 43 contigs).
+
 Other metrics are similar for the two assemblies. There are no ambiguous bases in any of the assemblies (N's per 100kbp = 0 for both assemblies) Regarding the genome size they are also very similar.
 
 Judging from these results the assembly by Canu and PacBio is better and should therefore be used in the following annotation steps.
