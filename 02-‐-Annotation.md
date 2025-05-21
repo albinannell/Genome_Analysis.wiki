@@ -18,4 +18,4 @@ tRNA: 70
 
 tmRNA: 1
 
-The number of detected elements are compared with the article in the questions for grade 5.
+The results of the annotation from the article was found on NCBI. They detected 18 rRNA in total which aligns with my annotation using Prokka. They also found 3076 CDS and 71 tRNA which is similar to the number I found but not quite the same. They also found 4 ncRNAs and I found 1 tmRNA. The tmRNA is a however a form of ncRNA. It is not strange that they differ slightly since we probably have used different settings when performing both the genome assembly and annotation. 
